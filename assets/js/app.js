@@ -495,9 +495,17 @@
       tbody.innerHTML = '<tr><td colspan="' + colCount + '"><div class="empty-state">暂无数据</div></td></tr>';
     } else {
       tbody.innerHTML = slice.map(function (row) {
+        var cells = row.cells.slice();
+        if (key === 'feedback' && cells.length) {
+          var actionIndex = cells.length - 1;
+          cells[actionIndex] = '<div class="feedback-main-actions">' +
+            '<a href="#" class="action-link" data-action="view-feedback">查看评价详情</a>' +
+            '<a href="#" class="action-link" data-action="score-feedback">评价评分</a>' +
+            '</div>';
+        }
         var tds = withCheck
-          ? ['<td class="col-check"><input type="checkbox"></td>'].concat(row.cells.map(function (c) { return '<td>' + c + '</td>'; }))
-          : row.cells.map(function (c) { return '<td>' + c + '</td>'; });
+          ? ['<td class="col-check"><input type="checkbox"></td>'].concat(cells.map(function (c) { return '<td>' + c + '</td>'; }))
+          : cells.map(function (c) { return '<td>' + c + '</td>'; });
         return '<tr>' + tds.join('') + '</tr>';
       }).join('');
     }
@@ -1027,31 +1035,434 @@
     '制度宣贯不到位', '流程衔接不清晰', '执行细则不完善', '职责分工不明确',
     '配套制度缺失', '审批环节繁琐', '监管措施不足', '培训覆盖不够', '其他建议',
   ];
+  var FEEDBACK_TAG_HISTORY = FEEDBACK_DETAIL_TAGS.slice();
+
+  var FEEDBACK_DETAIL_EVALUATIONS = [
+    {
+      avatar: '张',
+      name: '张三',
+      dept: '生产运行部',
+      time: '2024-01-18 14:32',
+      tags: ['流程衔接不清晰', '审批环节繁琐'],
+      score: '86',
+      text: '制度设计对“先临时后永久”的用地模式要求较明确，但实际地质评价周期和复垦范围确认周期存在差异，基层经常被动延期。存量土地处置流程中小额事项审批链条偏长，低效资产盘活周期过长。',
+    },
+    {
+      avatar: '李',
+      name: '李四',
+      dept: '企管法规部',
+      time: '2024-01-18 15:47',
+      tags: ['职责分工不明确', '培训覆盖不够'],
+      score: '82',
+      text: '分级负责制度权责划分总体清晰，但执行中临时用地协议层层上报，现场协调效率降低。制度要求设置专兼职岗位，但最低配置标准和培训考核机制还可以进一步细化。',
+    },
+    {
+      avatar: '王',
+      name: '王五',
+      dept: '气田开发管理部',
+      time: '2024-01-18 16:21',
+      tags: ['执行细则不完善', '其他建议'],
+      score: '90',
+      text: '制度对土地全生命周期管理覆盖较全面，合法合规性整体较强。建议补充混合用地场景的管理接口，并对偏远地区前期摸底协调机制给出更具操作性的处理口径。',
+    },
+  ];
+
+  var FEEDBACK_SCORE_DIMENSIONS = [
+    { key: 'completeness', label: '系统完备性', color: '#f59e0b' },
+    { key: 'compliance', label: '合法合规性', color: '#ef4444' },
+    { key: 'applicability', label: '科学适用性', color: '#6f42c1' },
+    { key: 'effectiveness', label: '实施有效性', color: '#14b8a6' },
+  ];
+
+  var FEEDBACK_SCORE_RESULTS = [
+    {
+      name: '张三',
+      total: 82,
+      scores: { completeness: 21, compliance: 20, applicability: 20, effectiveness: 21 },
+      notes: [
+        '制度覆盖了制度的关键环节，但未提及混合用地等缺失接口。',
+        '指出以政府文件地方政策体系下监管不足，整体合法合规性评价较准确。',
+        '对临时用地模式与实际地质评价周期不匹配的判断到位。',
+        '基于实践经验指出基层被动延期问题，并提出政策收紧的适应性建议。',
+      ],
+    },
+    {
+      name: '李四',
+      total: 83,
+      scores: { completeness: 21, compliance: 21, applicability: 20, effectiveness: 21 },
+      notes: [
+        '指出专兼职岗位未明确最低配置标准和培训考核机制。',
+        '对权责划分清晰但审批环节过多的分析较全面。',
+        '对表土剥离验收与施工衔接不畅的判断到位。',
+        '提出培训与考核机制缺失问题，但未给出具体改进路径。',
+      ],
+    },
+    {
+      name: '王五',
+      total: 84,
+      scores: { completeness: 22, compliance: 21, applicability: 20, effectiveness: 21 },
+      notes: [
+        '指出混合用地管理接口缺失，对全生命周期覆盖完整性的判断明确。',
+        '指出第二十二条在偏远地区导致项目延误，但未引用具体法规。',
+        '对存量土地巡查频率未考虑地形复杂区域的判断到位。',
+        '提出可操作性提升建议，但部分措施仍需细化。',
+      ],
+    },
+  ];
+
+  var FEEDBACK_SCORE_SUGGESTIONS = [
+    '优化“先临时后永久”用地模式的时限要求',
+    '简化存量土地处置审批流程',
+    '增加混合用地管理接口',
+    '明确专兼职岗位配置标准与培训考核机制',
+    '完善表土剥离验收与施工衔接流程',
+    '引入新技术手段优化存量土地巡查',
+  ];
+
+  function feedbackReportStorageKey(regName) {
+    return 'feedback_score_reports_v1_' + encodeURIComponent(regName || 'default');
+  }
+
+  function feedbackFormatDateTime(value) {
+    var d = value ? new Date(value) : new Date();
+    if (Number.isNaN(d.getTime())) d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') +
+      ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function feedbackCreateReport(regName) {
+    var createdAt = new Date().toISOString();
+    return {
+      id: 'report-' + Date.now(),
+      title: '评分报告_' + feedbackFormatDateTime(createdAt),
+      regName: regName || '被评价制度',
+      createdAt: createdAt,
+      source: 'AI 自动评分',
+      overallScore: 83,
+      level: '良好',
+      dimensions: { completeness: 21.3, compliance: 20.7, applicability: 20.0, effectiveness: 21.0 },
+      results: FEEDBACK_SCORE_RESULTS.map(function (item, index) {
+        return {
+          name: item.name,
+          total: item.total,
+          scores: item.scores,
+          notes: item.notes,
+          evaluation: FEEDBACK_DETAIL_EVALUATIONS[index] || {},
+        };
+      }),
+      suggestions: FEEDBACK_SCORE_SUGGESTIONS.slice(),
+    };
+  }
+
+  function feedbackGetReports(regName) {
+    try {
+      var raw = localStorage.getItem(feedbackReportStorageKey(regName));
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function feedbackSaveReport(report) {
+    var list = feedbackGetReports(report.regName);
+    list.unshift(report);
+    localStorage.setItem(feedbackReportStorageKey(report.regName), JSON.stringify(list.slice(0, 20)));
+  }
+
+  function feedbackReportExportHtml(report) {
+    var dimensions = report.dimensions || {};
+    var dimRows = FEEDBACK_SCORE_DIMENSIONS.map(function (dim) {
+      return '<tr><th>' + dim.label + '</th><td>' + (dimensions[dim.key] || '') + '/25</td></tr>';
+    }).join('');
+    var resultRows = (report.results || []).map(function (item, index) {
+      return '<h3>评价' + (index + 1) + '（' + escapeHtml(item.name) + '） - ' + item.total + '分</h3>' +
+        '<ul>' + item.notes.map(function (note, noteIndex) {
+          var dim = FEEDBACK_SCORE_DIMENSIONS[noteIndex];
+          var value = item.scores[dim.key] || 0;
+          return '<li><strong>' + dim.label + '（' + value + '/25）</strong>：' + escapeHtml(note) + '</li>';
+        }).join('') + '</ul>';
+    }).join('');
+    var suggestions = (report.suggestions || []).map(function (text, index) {
+      return '<li>' + (index + 1) + '. ' + escapeHtml(text) + '</li>';
+    }).join('');
+    return '<!doctype html><html><head><meta charset="utf-8"><title>' + escapeHtml(report.title) + '</title>' +
+      '<style>body{font-family:Microsoft YaHei,Arial,sans-serif;padding:24px;line-height:1.7;color:#222}h1{font-size:22px}h2{font-size:18px;margin-top:24px}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f5f7fa;width:160px}</style></head><body>' +
+      '<h1>' + escapeHtml(report.title) + '</h1><p>制度名称：' + escapeHtml(report.regName) + '</p><p>生成时间：' + feedbackFormatDateTime(report.createdAt) + '</p><p>来源：' + escapeHtml(report.source) + '</p>' +
+      '<h2>整体评分</h2><table><tr><th>总分</th><td>' + report.overallScore + '/100</td></tr><tr><th>等级</th><td>' + escapeHtml(report.level) + '</td></tr>' + dimRows + '</table>' +
+      '<h2>评价评分明细</h2>' + resultRows + '<h2>综合改进建议</h2><ol>' + suggestions + '</ol></body></html>';
+  }
+
+  function feedbackExportReport(report) {
+    if (!report) {
+      toast('暂无可导出的评分报告');
+      return;
+    }
+    simulateFileDownload(report.title + '.pdf', feedbackReportExportHtml(report), 'application/pdf');
+    toast('PDF报告导出已开始');
+  }
+
+  function feedbackEvaluationSummary(item) {
+    var tagLead = item.tags && item.tags.length ? item.tags.slice(0, 2).join('、') + '：' : '';
+    return tagLead + String(item.text || '').slice(0, 76) + (String(item.text || '').length > 76 ? '...' : '');
+  }
+
+  function feedbackEvalTagsHtml(tags, extraClass) {
+    return '<div class="feedback-eval-tags' + (extraClass ? ' ' + extraClass : '') + '">' +
+      (tags || []).map(function (tag) {
+        return '<span class="feedback-eval-tag">' + escapeHtml(tag) + '</span>';
+      }).join('') +
+      '</div>';
+  }
+
+  function feedbackTagEditModalHtml(item) {
+    var selectedTags = (item.tags || []).map(function (tag) {
+      return '<button type="button" class="feedback-tag-edit-chip is-selected" data-tag="' + escapeAttr(tag) + '">' + escapeHtml(tag) + '<span>×</span></button>';
+    }).join('');
+    var historyTags = FEEDBACK_TAG_HISTORY.map(function (tag) {
+      var selected = (item.tags || []).indexOf(tag) >= 0;
+      return '<button type="button" class="feedback-tag-edit-chip' + (selected ? ' is-disabled' : '') + '" data-tag="' + escapeAttr(tag) + '">' + escapeHtml(tag) + '</button>';
+    }).join('');
+    return '<div class="feedback-tag-editor">' +
+      '<input class="form-input feedback-tag-input" data-feedback-tag-input placeholder="请输入标签，按回车创建，单个标签至多10字，至多3个标签">' +
+      '<div class="feedback-tag-selected" data-feedback-tag-selected>' + selectedTags + '</div>' +
+      '<div class="feedback-tag-history-title">历史使用（保留20个）</div>' +
+      '<div class="feedback-tag-history" data-feedback-tag-history>' + historyTags + '</div>' +
+      '</div>';
+  }
+
+  function feedbackEvaluationSections(item, index) {
+    var presets = [
+      [
+        '制度覆盖临时用地、新增建设用地、存量土地处置等关键业务，但“先临时后永久”的转换条件、复垦范围确认和项目资料交接要求仍需进一步明确。',
+        '制度依据总体符合现行管理要求，但部分条款需要结合地方自然资源部门最新监管口径进行动态校核，避免基层执行时出现依据不一致。',
+        '临时用地评价周期与实际勘探开发节奏存在差异，三个月评价周期在复杂区块中偏紧，建议按区块条件设置差异化时限。',
+        '基层反馈审批链条较长，小额存量土地处置事项流转周期偏长，建议对低风险事项设置授权边界，提升资产盘活效率。',
+      ],
+      [
+        '制度层级和职责框架较清晰，但专兼职岗位配置、培训考核、跨部门协同接口还缺少可直接执行的细化要求。',
+        '分级负责原则与现有管理体系基本一致，但临时用地协议层层上报的要求需要进一步明确授权依据和审批责任边界。',
+        '岗位职责划分方向合理，但最低配置标准、培训频次和能力评价标准不足，建议补充岗位胜任条件。',
+        '现场协调效率受审批层级影响较明显，建议明确常规事项、例外事项和重大事项的分级处理路径。',
+      ],
+      [
+        '制度对土地全生命周期管理覆盖较全面，但混合用地、偏远地区前期摸底、跨专业资料协同等场景还存在接口空白。',
+        '合法合规性整体较强，建议持续关注上位制度和地方监管要求变化，建立条款定期复核机制。',
+        '制度内容与油气行业业务特点匹配度较高，但偏远地区协调、资料收集和外部手续办理的操作口径仍可进一步细化。',
+        '执行效果总体可控，建议增加信息化台账、风险预警和定期复盘机制，提升制度落地的可追踪性。',
+      ],
+    ];
+    var texts = presets[index] || presets[0];
+    return FEEDBACK_SCORE_DIMENSIONS.map(function (dim, dimIndex) {
+      return {
+        label: dim.label,
+        text: texts[dimIndex],
+      };
+    });
+  }
+
+  function feedbackEvaluationDetailHtml(item, index) {
+    if (!item) return '';
+    var sections = feedbackEvaluationSections(item, index).map(function (section) {
+      return '<div class="feedback-eval-detail-section">' +
+        '<div class="feedback-eval-detail-section-title">' + escapeHtml(section.label) + '</div>' +
+        '<div class="feedback-eval-detail-section-text">' + escapeHtml(section.text) + '</div>' +
+        '</div>';
+    }).join('');
+    return '<div class="feedback-eval-detail-meta">' +
+      '<span>评价人：' + escapeHtml(item.name) + '</span><span>评价时间：' + escapeHtml(item.time) + '</span><span>所属部门：' + escapeHtml(item.dept) + '</span>' +
+      '</div>' +
+      '<div class="feedback-eval-detail-tags">' + feedbackEvalTagsHtml(item.tags || '') + '</div>' +
+      '<div class="feedback-eval-detail-block"><div class="feedback-eval-detail-block-title">完整评价内容</div><div class="feedback-eval-detail-origin">' + escapeHtml(item.text || '') + '</div></div>' +
+      '<div class="feedback-eval-detail-block"><div class="feedback-eval-detail-block-title">分维度内容</div>' + sections + '</div>';
+  }
+
+  function feedbackEvaluationRowsHtml() {
+    return FEEDBACK_DETAIL_EVALUATIONS.map(function (item, index) {
+      return '<tr data-feedback-eval-row="' + index + '">' +
+        '<td class="col-index">' + (index + 1) + '</td>' +
+        '<td class="col-person"><div class="feedback-eval-person">' + escapeHtml(item.name) + '</div></td>' +
+        '<td class="col-time">' + escapeHtml(item.time) + '</td>' +
+        '<td class="col-tag-list">' + feedbackEvalTagsHtml(item.tags, 'is-table-tags') + '</td>' +
+        '<td class="col-op"><div class="feedback-row-actions"><button type="button" class="btn feedback-eval-view-btn" data-action="view-feedback-eval-detail" data-eval-index="' + index + '">查看评价内容</button><button type="button" class="btn feedback-eval-view-btn" data-action="edit-feedback-tags" data-eval-index="' + index + '">标签编辑</button></div></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function feedbackScoreBarsHtml(scores) {
+    return FEEDBACK_SCORE_DIMENSIONS.map(function (dim) {
+      var value = scores[dim.key] || 0;
+      var percent = Math.max(0, Math.min(100, value / 25 * 100));
+      return '<div class="feedback-score-dim">' +
+        '<div class="feedback-score-dim-label">' + dim.label + '</div>' +
+        '<div class="feedback-score-track"><span style="width:' + percent + '%;background:' + dim.color + '"></span></div>' +
+        '<div class="feedback-score-dim-value">' + value + '/25</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  function feedbackScoreResultHtml(report) {
+    report = report || feedbackCreateReport('被评价制度');
+    report.dimensions = report.dimensions || {};
+    var resultCards = (report.results || []).map(function (item, index) {
+      var notes = item.notes || [];
+      var scores = item.scores || {};
+      var noteHtml = notes.map(function (note, noteIndex) {
+        var dim = FEEDBACK_SCORE_DIMENSIONS[noteIndex];
+        var value = scores[dim.key] || 0;
+        return '<li><strong>' + dim.label + '（' + value + '/25）</strong>：' + escapeHtml(note) + '</li>';
+      }).join('');
+      var evaluation = item.evaluation || {};
+      var detailTags = (evaluation.tags || []).map(function (tag) {
+        return '<span class="feedback-eval-tag">' + escapeHtml(tag) + '</span>';
+      }).join('');
+      return '<div class="feedback-score-card">' +
+        '<div class="feedback-score-card-hd"><div><strong>评价' + (index + 1) + '（' + escapeHtml(item.name) + '）</strong></div><div class="feedback-score-card-actions"><button type="button" class="btn feedback-score-detail-btn" data-action="toggle-score-eval-detail">查看评价详情</button><div class="feedback-score-total">' + item.total + '<span>分</span></div></div></div>' +
+        '<div class="feedback-score-eval-detail" hidden><div class="feedback-score-eval-meta"><span>评价时间：' + escapeHtml(evaluation.time || '') + '</span></div><div class="feedback-score-eval-text">' + escapeHtml(evaluation.text || '') + '</div><div class="feedback-eval-tags">' + detailTags + '</div></div>' +
+        '<div class="feedback-score-note"><div class="feedback-score-note-title">评分说明</div><ul>' + noteHtml + '</ul></div>' +
+        '</div>';
+    }).join('');
+    var suggestionHtml = (report.suggestions || []).map(function (text, index) {
+      return '<div class="feedback-suggestion-item"><span>' + (index + 1) + '</span><div><strong>' + escapeHtml(text) + '</strong><p>结合评价意见补充细化执行口径，并在制度修订时同步完善流程、职责和考核要求。</p></div></div>';
+    }).join('');
+    return '<div class="feedback-score-result" hidden data-report-id="' + escapeAttr(report.id) + '">' +
+      '<div class="feedback-score-list">' +
+      '<div class="feedback-overall-card"><div class="feedback-overall-hd"><strong>制度整体评分</strong><span>基于 ' + (report.results || []).length + ' 位评价者综合计算</span></div><div class="feedback-overall-metrics">' +
+      '<div class="feedback-overall-metric is-main"><span>总分</span><strong>' + report.overallScore + '</strong><em>满分 100</em></div>' +
+      '<div class="feedback-overall-metric"><span>等级</span><strong>' + escapeHtml(report.level) + '</strong></div>' +
+      '<div class="feedback-overall-metric"><span>系统完备性</span><strong>' + Number(report.dimensions.completeness || 0).toFixed(1) + '</strong><em>/25</em></div>' +
+      '<div class="feedback-overall-metric"><span>合法合规性</span><strong>' + Number(report.dimensions.compliance || 0).toFixed(1) + '</strong><em>/25</em></div>' +
+      '<div class="feedback-overall-metric"><span>科学适用性</span><strong>' + Number(report.dimensions.applicability || 0).toFixed(1) + '</strong><em>/25</em></div>' +
+      '<div class="feedback-overall-metric"><span>实施有效性</span><strong>' + Number(report.dimensions.effectiveness || 0).toFixed(1) + '</strong><em>/25</em></div>' +
+      '</div></div>' +
+      '<div class="feedback-suggestion-card"><div class="feedback-score-section-title">综合改进建议</div>' + suggestionHtml + '</div>' +
+      '<div class="feedback-score-eval-head"><div class="feedback-score-section-title feedback-score-eval-title">逐条评价评分</div><div class="feedback-score-page-info"></div></div>' +
+      '<div class="feedback-score-page-body" data-score-page="1" data-score-page-size="2">' + resultCards + '</div>' +
+      '<div class="feedback-score-pagination"></div>' +
+      '</div></div>';
+  }
+
+  function feedbackHistoryHtml() {
+    return '<div class="feedback-history-view" hidden><div class="feedback-history-list"></div></div>';
+  }
+
+  function feedbackEvalDetailViewHtml() {
+    return '<div class="feedback-eval-detail-view" hidden><div class="feedback-eval-detail-content"></div></div>';
+  }
+
+  function feedbackDocumentPreviewHtml(regName) {
+    var title = regName || '《XX分公司土地管理实施办法》';
+    return '<div class="feedback-doc-panel">' +
+      '<div class="feedback-doc-title-row"><div class="feedback-panel-title">被评价制度</div><button type="button" class="feedback-doc-collapse-btn" data-action="toggle-feedback-doc" title="折叠被评价制度">‹</button></div>' +
+      '<button type="button" class="feedback-doc-expand-btn" data-action="toggle-feedback-doc" title="展开被评价制度">›</button>' +
+      '<div class="feedback-doc-file">' +
+      '<span class="feedback-doc-icon">文</span>' +
+      '<div class="feedback-doc-meta"><strong>' + escapeHtml(title) + '</strong><span>Word文档 · 123KB · 2025-03-20</span></div>' +
+      '</div>' +
+      '<div class="feedback-doc-preview">' +
+      '<h3>' + escapeHtml(String(title).replace(/[《》]/g, '')) + '</h3>' +
+      '<h4>第一章 总则</h4>' +
+      '<p>第一条 为加强和规范土地管理，提高土地利用效率，维护企业合法权益，根据国家法律法规以及集团公司有关规定，结合生产经营用地特点，制定本办法。</p>' +
+      '<p>第二条 本办法适用于公司机关部门、所属单位以及对外合作项目的土地管理，覆盖规划计划、临时用地、新增建设用地、存量土地、土地复垦和监督评价等活动。</p>' +
+      '<h4>第二章 机构与职责</h4>' +
+      '<p>归口管理部门负责制度修订、业务流程、运行计划、资料审查和监督考核，相关业务部门按照职责协同提供项目资料、合规意见和现场执行反馈。</p>' +
+      '</div>' +
+      '</div>';
+  }
 
   function feedbackPageDetailHtml(regName) {
     var tagHtml = FEEDBACK_DETAIL_TAGS.map(function (tag) {
-      return '<label class="checkbox-item feedback-tag-item"><input type="checkbox" value="' + tag + '">' + tag + '</label>';
+      return '<label class="feedback-multi-option"><input type="checkbox" value="' + escapeAttr(tag) + '"><span>' + escapeHtml(tag) + '</span></label>';
     }).join('');
     return '<div class="feedback-detail-modal" data-reg-name="' + escapeAttr(regName) + '">' +
-      '<div class="feedback-detail-card">' +
+      '<div class="feedback-detail-layout">' +
+      feedbackDocumentPreviewHtml(regName) +
+      '<div class="feedback-resize-handle" data-action="resize-feedback-panels" title="拖动调整宽度"></div>' +
+      '<div class="feedback-eval-panel">' +
+      '<div class="feedback-panel-head"><div class="feedback-panel-title">评价列表（共 ' + FEEDBACK_DETAIL_EVALUATIONS.length + ' 条）</div><div class="feedback-panel-actions">' +
+      '<button type="button" class="btn feedback-back-list" hidden>返回评价列表</button>' +
+      '<button type="button" class="btn feedback-back-history" hidden>返回历史报告</button>' +
+      '<button type="button" class="btn feedback-export-action" hidden>导出报告</button>' +
+      '<button type="button" class="btn btn-primary feedback-score-action">开始评分</button>' +
+      '</div></div>' +
+      '<div class="feedback-list-view">' +
+      '<div class="feedback-detail-card feedback-filter-card">' +
       '<div class="feedback-detail-form">' +
       '<div class="feedback-detail-form-top">' +
       '<div class="feedback-detail-fields">' +
-      '<div class="feedback-detail-field inline"><label>评价人</label><input class="form-input" data-field="evaluator" placeholder="请输入" style="width:240px"></div>' +
-      '<div class="feedback-detail-field inline"><label>评价时间</label>' + (window.DateRangePicker ? window.DateRangePicker.html({ width: '300px' }) : '') + '</div>' +
+      '<div class="feedback-detail-field inline"><label>评价人</label><input class="form-input" data-field="evaluator" placeholder="请输入"></div>' +
+      '<div class="feedback-detail-field inline"><label>评价时间</label>' + (window.DateRangePicker ? window.DateRangePicker.html({ width: '226px' }) : '') + '</div>' +
+      '<div class="feedback-detail-field inline tags"><label>标签筛选</label>' +
+      '<div class="feedback-multi-select" data-feedback-tag-select>' +
+      '<button type="button" class="feedback-multi-trigger" data-feedback-tag-trigger><span data-feedback-tag-label>全部标签</span></button>' +
+      '<div class="feedback-multi-dropdown" hidden>' + tagHtml + '</div>' +
+      '</div></div>' +
       '</div>' +
       '<div class="feedback-detail-form-actions">' +
       '<button type="button" class="btn btn-primary" data-action="fb-detail-search">查询</button>' +
       '<button type="button" class="btn" data-action="fb-detail-reset">重置</button>' +
       '</div></div>' +
-      '<div class="feedback-detail-field tags"><label>标签筛选</label><div class="feedback-tag-group">' + tagHtml + '</div></div>' +
       '</div></div>' +
-      '<div class="feedback-detail-card table-card">' +
-      '<div class="feedback-detail-table-wrap"><table class="data-table feedback-detail-table"><thead><tr>' +
+      '<div class="feedback-detail-table-wrap"><table class="data-table feedback-detail-table feedback-eval-table"><thead><tr>' +
       '<th class="col-index">序号</th><th class="col-person">评价人</th>' +
-      '<th class="col-time">最近一次评价时间</th><th class="col-tag">标签分类</th><th class="col-op">操作</th>' +
-      '</tr></thead><tbody><tr class="feedback-detail-empty-row"><td colspan="5"><div class="empty-state"><div class="empty-icon"></div>暂无数据</div></td></tr></tbody></table></div>' +
+      '<th class="col-time">评价时间</th><th class="col-tag-list">标签分类</th><th class="col-op">操作</th>' +
+      '</tr></thead><tbody>' + feedbackEvaluationRowsHtml() + '</tbody></table></div>' +
+      '</div>' +
+      feedbackEvalDetailViewHtml() +
+      '<div class="feedback-score-loading" hidden><div class="feedback-ai-spinner"></div><div class="feedback-ai-loading-text">AI 正在分析评价内容，请稍候...</div></div>' +
+      feedbackScoreResultHtml() +
+      feedbackHistoryHtml() +
+      '</div></div>' +
       '</div></div>';
+  }
+
+  function feedbackInlineDetailPageHtml(regName) {
+    return '<div class="feedback-inline-page">' +
+      feedbackPageDetailHtml(regName) +
+      '</div>';
+  }
+
+  function setFeedbackBreadcrumb(isScorePage) {
+    var breadcrumb = document.querySelector('main > .breadcrumb');
+    if (!breadcrumb) return;
+    if (isScorePage) {
+      breadcrumb.innerHTML = '当前位置：<span>评价反馈</span><span class="sep">&gt;</span><span class="current">评价评分</span>';
+    } else {
+      breadcrumb.innerHTML = '当前位置：<span class="current">评价反馈</span><span class="sep">&gt;</span>';
+    }
+  }
+
+  function openFeedbackInlineDetailPage(regName) {
+    var pageContent = document.querySelector('main .pageContent');
+    if (!pageContent) return false;
+    if (!pageContent.dataset.feedbackListHtml) {
+      pageContent.dataset.feedbackListHtml = pageContent.innerHTML;
+    }
+    pageContent.innerHTML = feedbackInlineDetailPageHtml(regName);
+    pageContent.classList.add('is-feedback-detail-page');
+    bindFeedbackPageDetailModal(pageContent);
+    if (window.DateRangePicker) DateRangePicker.init(pageContent);
+    return true;
+  }
+
+  function openFeedbackInlineScorePage(regName) {
+    if (!openFeedbackInlineDetailPage(regName)) return false;
+    var pageContent = document.querySelector('main .pageContent');
+    pageContent?.classList.add('is-feedback-score-page');
+    setFeedbackBreadcrumb(true);
+    var scoreBtn = pageContent?.querySelector('.feedback-score-action');
+    if (scoreBtn) setTimeout(function () { scoreBtn.click(); }, 0);
+    return true;
+  }
+
+  function closeFeedbackInlineDetailPage() {
+    var pageContent = document.querySelector('main .pageContent');
+    if (!pageContent || !pageContent.dataset.feedbackListHtml) return;
+    pageContent.innerHTML = pageContent.dataset.feedbackListHtml;
+    pageContent.classList.remove('is-feedback-detail-page', 'is-feedback-score-page');
+    setFeedbackBreadcrumb(false);
+    initVirtualTables();
+    if (window.DateRangePicker) DateRangePicker.init(pageContent);
   }
 
   function cockpitFeedbackDetailHtml(item) {
@@ -1096,23 +1507,407 @@
     if (!modal) return;
     var root = modal.querySelector('.feedback-detail-modal');
     if (!root) return;
-    function showEmptyOnly() {
+    var regName = root.getAttribute('data-reg-name') || '被评价制度';
+    var currentReport = null;
+    function setEvalDetailMode(enabled) {
+      root.querySelector('.feedback-detail-layout')?.classList.toggle('is-eval-detail-mode', !!enabled);
+    }
+    function setDocHiddenMode(enabled) {
+      root.querySelector('.feedback-detail-layout')?.classList.toggle('is-doc-hidden-mode', !!enabled);
+    }
+    function setHeaderState(state, titleText) {
+      var title = root.querySelector('.feedback-eval-panel .feedback-panel-title');
+      var scoreBtn = root.querySelector('.feedback-score-action');
+      var backBtn = root.querySelector('.feedback-back-list');
+      var backHistoryBtn = root.querySelector('.feedback-back-history');
+      var historyBtn = root.querySelector('.feedback-history-action');
+      var exportBtn = root.querySelector('.feedback-export-action');
+      if (title) title.textContent = titleText;
+      if (backBtn) backBtn.hidden = state === 'list' || state === 'report-from-history';
+      if (backHistoryBtn) backHistoryBtn.hidden = state !== 'report-from-history';
+      if (historyBtn) historyBtn.hidden = state === 'loading' || state === 'history' || state === 'report-from-history';
+      if (exportBtn) exportBtn.hidden = !(state === 'report' || state === 'report-from-history');
+      if (scoreBtn) {
+        scoreBtn.hidden = state === 'history' || state === 'report-from-history' || state === 'eval-detail';
+        scoreBtn.disabled = state === 'loading';
+        scoreBtn.textContent = state === 'loading' ? '评分中...' : (state === 'report' ? '重新评分' : '开始评分');
+      }
+      setEvalDetailMode(state === 'eval-detail');
+      setDocHiddenMode(state === 'list' || state === 'history');
+    }
+    function showOnly(viewClass) {
+      ['.feedback-list-view', '.feedback-eval-detail-view', '.feedback-score-loading', '.feedback-score-result', '.feedback-history-view'].forEach(function (selector) {
+        var view = root.querySelector(selector);
+        if (view) view.hidden = selector !== viewClass;
+      });
+    }
+    function bindScoreCardDetailButtons(scope) {
+      (scope || root).querySelectorAll('[data-action="toggle-score-eval-detail"]').forEach(function (btn) {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var card = btn.closest('.feedback-score-card');
+          var detail = card?.querySelector('.feedback-score-eval-detail');
+          if (!detail) return;
+          var willOpen = detail.hidden;
+          detail.hidden = !willOpen;
+          btn.textContent = willOpen ? '收起评价详情' : '查看评价详情';
+        });
+      });
+    }
+    function renderScorePagination(scope) {
+      var result = scope || root.querySelector('.feedback-score-result');
+      if (!result) return;
+      var body = result.querySelector('.feedback-score-page-body');
+      var pager = result.querySelector('.feedback-score-pagination');
+      var info = result.querySelector('.feedback-score-page-info');
+      if (!body || !pager) return;
+      var cards = Array.from(body.querySelectorAll('.feedback-score-card'));
+      var pageSize = parseInt(body.getAttribute('data-score-page-size') || '2', 10);
+      var totalPages = Math.max(1, Math.ceil(cards.length / pageSize));
+      var page = Math.min(Math.max(parseInt(body.getAttribute('data-score-page') || '1', 10), 1), totalPages);
+      body.setAttribute('data-score-page', String(page));
+      cards.forEach(function (card, index) {
+        card.hidden = index < (page - 1) * pageSize || index >= page * pageSize;
+      });
+      if (info) info.textContent = '共 ' + cards.length + ' 条，第 ' + page + ' / ' + totalPages + ' 页';
+      pager.innerHTML = '<button type="button" class="feedback-score-page-arrow" data-action="score-page-prev"' + (page === 1 ? ' disabled' : '') + '>‹</button>' +
+        '<button type="button" class="feedback-score-page-num is-active">' + page + '</button>' +
+        '<button type="button" class="feedback-score-page-arrow" data-action="score-page-next"' + (page === totalPages ? ' disabled' : '') + '>›</button>' +
+        '<select class="form-select feedback-score-page-size" data-action="score-page-size">' +
+        '<option value="2"' + (pageSize === 2 ? ' selected' : '') + '>2 条/页</option>' +
+        '<option value="10"' + (pageSize === 10 ? ' selected' : '') + '>10 条/页</option>' +
+        '<option value="20"' + (pageSize === 20 ? ' selected' : '') + '>20 条/页</option>' +
+        '<option value="30"' + (pageSize === 30 ? ' selected' : '') + '>30 条/页</option>' +
+        '</select>' +
+        '<span class="feedback-score-jump">跳至</span><input class="form-input feedback-score-page-jump" data-action="score-page-jump" type="number" min="1" max="' + totalPages + '" value="' + page + '"><span class="feedback-score-jump">页</span>';
+    }
+    function bindScorePagination(scope) {
+      var result = scope || root.querySelector('.feedback-score-result');
+      if (!result || result.dataset.scorePagerBound === '1') return;
+      result.dataset.scorePagerBound = '1';
+      result.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action="score-page-prev"], [data-action="score-page-next"]');
+        if (!btn || btn.disabled) return;
+        e.preventDefault();
+        var body = result.querySelector('.feedback-score-page-body');
+        if (!body) return;
+        var page = parseInt(body.getAttribute('data-score-page') || '1', 10);
+        body.setAttribute('data-score-page', String(page + (btn.getAttribute('data-action') === 'score-page-next' ? 1 : -1)));
+        renderScorePagination(result);
+        result.querySelector('.feedback-score-eval-head')?.scrollIntoView({ block: 'nearest' });
+      });
+      result.addEventListener('change', function (e) {
+        var sizeEl = e.target.closest('[data-action="score-page-size"]');
+        var jumpEl = e.target.closest('[data-action="score-page-jump"]');
+        var body = result.querySelector('.feedback-score-page-body');
+        if (!body) return;
+        if (sizeEl) {
+          body.setAttribute('data-score-page-size', sizeEl.value);
+          body.setAttribute('data-score-page', '1');
+          renderScorePagination(result);
+        }
+        if (jumpEl) {
+          body.setAttribute('data-score-page', jumpEl.value || '1');
+          renderScorePagination(result);
+        }
+      });
+    }
+    function renderReport(report, fromHistory) {
+      currentReport = report;
+      var old = root.querySelector('.feedback-score-result');
+      if (old) {
+        old.outerHTML = feedbackScoreResultHtml(report);
+      }
+      var scoreResult = root.querySelector('.feedback-score-result');
+      bindScoreCardDetailButtons(scoreResult);
+      bindScorePagination(scoreResult);
+      renderScorePagination(scoreResult);
+      showOnly('.feedback-score-result');
+      setHeaderState(fromHistory ? 'report-from-history' : 'report', fromHistory ? '历史报告详情' : '评分结果');
+    }
+    function renderHistoryView() {
+      var reports = feedbackGetReports(regName);
+      var box = root.querySelector('.feedback-history-list');
+      if (!box) return;
+      if (!reports.length) {
+        box.innerHTML = '<div class="empty-state"><div class="empty-icon"></div>暂无历史评分报告</div>';
+      } else {
+        box.innerHTML = '<table class="data-table feedback-history-table"><thead><tr><th>报告名称</th><th>生成时间</th><th>来源</th><th>总分</th><th>等级</th><th>操作</th></tr></thead><tbody>' +
+          reports.map(function (report) {
+            return '<tr data-report-id="' + escapeAttr(report.id) + '"><td>' + escapeHtml(report.title) + '</td><td>' + feedbackFormatDateTime(report.createdAt) + '</td><td>' + escapeHtml(report.source || 'AI 自动评分') + '</td><td>' + report.overallScore + '</td><td>' + escapeHtml(report.level) + '</td><td><a href="#" class="action-link" data-action="view-history-report">查看</a><span class="history-op-sep">|</span><a href="#" class="action-link" data-action="export-history-report">导出</a></td></tr>';
+          }).join('') + '</tbody></table>';
+      }
+      showOnly('.feedback-history-view');
+      setHeaderState('history', '历史报告');
+    }
+    function findHistoryReport(id) {
+      return feedbackGetReports(regName).find(function (report) { return String(report.id) === String(id); });
+    }
+    function normalizeFeedbackTag(value) {
+      return String(value || '').trim().slice(0, 10);
+    }
+    function getVisibleRows() {
+      var keyword = (root.querySelector('[data-field="evaluator"]')?.value || '').trim();
+      var selectedTags = selectedFeedbackTags();
+      return FEEDBACK_DETAIL_EVALUATIONS.filter(function (item) {
+        var matchName = !keyword || item.name.indexOf(keyword) >= 0 || item.dept.indexOf(keyword) >= 0;
+        var matchTag = !selectedTags.length || selectedTags.every(function (tag) { return item.tags.indexOf(tag) >= 0; });
+        return matchName && matchTag;
+      });
+    }
+    function renderEvaluationDetail(index) {
+      var item = FEEDBACK_DETAIL_EVALUATIONS[index];
+      var box = root.querySelector('.feedback-eval-detail-content');
+      if (!item || !box) return;
+      box.innerHTML = feedbackEvaluationDetailHtml(item, index);
+      showOnly('.feedback-eval-detail-view');
+      setHeaderState('eval-detail', '评价详情（' + item.name + '）');
+    }
+    function renderFeedbackTagEditor(modal, tags) {
+      var selectedBox = modal.querySelector('[data-feedback-tag-selected]');
+      var historyBox = modal.querySelector('[data-feedback-tag-history]');
+      if (selectedBox) {
+        selectedBox.innerHTML = tags.map(function (tag) {
+          return '<button type="button" class="feedback-tag-edit-chip is-selected" data-tag="' + escapeAttr(tag) + '">' + escapeHtml(tag) + '<span>×</span></button>';
+        }).join('');
+      }
+      if (historyBox) {
+        historyBox.querySelectorAll('.feedback-tag-edit-chip').forEach(function (chip) {
+          chip.classList.toggle('is-disabled', tags.indexOf(chip.getAttribute('data-tag') || '') >= 0);
+        });
+      }
+    }
+    function addFeedbackEditTag(modal, tags, value) {
+      var tag = normalizeFeedbackTag(value);
+      if (!tag || tags.indexOf(tag) >= 0) return;
+      if (tags.length >= 3) {
+        toast('最多选择3个标签');
+        return;
+      }
+      tags.push(tag);
+      renderFeedbackTagEditor(modal, tags);
+    }
+    function openFeedbackTagEditor(index) {
+      var item = FEEDBACK_DETAIL_EVALUATIONS[index];
+      if (!item) return;
+      var editTags = (item.tags || []).slice();
+      openSubModal2('编辑标签', feedbackTagEditModalHtml(item), modalFooterCancelOk(), function () {
+        item.tags = editTags.slice();
+        editTags.slice().reverse().forEach(function (tag) {
+          FEEDBACK_TAG_HISTORY = [tag].concat(FEEDBACK_TAG_HISTORY.filter(function (historyTag) { return historyTag !== tag; })).slice(0, 20);
+        });
+        renderRows(getVisibleRows());
+        updateTagTriggerLabel();
+        return true;
+      }, {
+        size: 'tag-editor',
+        afterOpen: function (tagModal) {
+          var input = tagModal.querySelector('[data-feedback-tag-input]');
+          input?.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            addFeedbackEditTag(tagModal, editTags, input.value);
+            input.value = '';
+          });
+          tagModal.querySelector('[data-feedback-tag-selected]')?.addEventListener('click', function (e) {
+            var chip = e.target.closest('.feedback-tag-edit-chip');
+            if (!chip) return;
+            var tag = chip.getAttribute('data-tag') || '';
+            editTags = editTags.filter(function (itemTag) { return itemTag !== tag; });
+            renderFeedbackTagEditor(tagModal, editTags);
+          });
+          tagModal.querySelector('[data-feedback-tag-history]')?.addEventListener('click', function (e) {
+            var chip = e.target.closest('.feedback-tag-edit-chip');
+            if (!chip || chip.classList.contains('is-disabled')) return;
+            addFeedbackEditTag(tagModal, editTags, chip.getAttribute('data-tag'));
+          });
+          input?.focus();
+        },
+      });
+    }
+    function selectedFeedbackTags() {
+      return Array.from(root.querySelectorAll('[data-feedback-tag-select] input[type="checkbox"]:checked')).map(function (chk) {
+        return chk.value;
+      });
+    }
+    function updateTagTriggerLabel() {
+      var label = root.querySelector('[data-feedback-tag-label]');
+      if (!label) return;
+      var selected = selectedFeedbackTags();
+      if (!selected.length) {
+        label.textContent = '全部标签';
+      } else if (selected.length === 1) {
+        label.textContent = selected[0];
+      } else {
+        label.textContent = '已选 ' + selected.length + ' 项';
+      }
+    }
+    function closeTagDropdown() {
+      var dropdown = root.querySelector('.feedback-multi-dropdown');
+      var wrap = root.querySelector('[data-feedback-tag-select]');
+      if (dropdown) dropdown.hidden = true;
+      if (wrap) wrap.classList.remove('open');
+    }
+    function renderRows(rows) {
       var tbody = root.querySelector('.feedback-detail-table tbody');
       if (!tbody) return;
-      tbody.querySelectorAll('tr:not(.feedback-detail-empty-row)').forEach(function (row) { row.remove(); });
-      var emptyRow = tbody.querySelector('.feedback-detail-empty-row');
-      if (emptyRow) emptyRow.hidden = false;
+      if (!rows.length) {
+        tbody.innerHTML = '<tr class="feedback-detail-empty-row"><td colspan="5"><div class="empty-state"><div class="empty-icon"></div>暂无数据</div></td></tr>';
+      } else {
+        tbody.innerHTML = rows.map(function (item, index) {
+          var sourceIndex = FEEDBACK_DETAIL_EVALUATIONS.indexOf(item);
+          return '<tr data-feedback-eval-row="' + index + '">' +
+            '<td class="col-index">' + (index + 1) + '</td>' +
+            '<td class="col-person"><div class="feedback-eval-person">' + escapeHtml(item.name) + '</div></td>' +
+            '<td class="col-time">' + escapeHtml(item.time) + '</td>' +
+            '<td class="col-tag-list">' + feedbackEvalTagsHtml(item.tags, 'is-table-tags') + '</td>' +
+            '<td class="col-op"><div class="feedback-row-actions"><button type="button" class="btn feedback-eval-view-btn" data-action="view-feedback-eval-detail" data-eval-index="' + sourceIndex + '">查看评价内容</button><button type="button" class="btn feedback-eval-view-btn" data-action="edit-feedback-tags" data-eval-index="' + sourceIndex + '">标签编辑</button></div></td>' +
+          '</tr>';
+        }).join('');
+      }
+      var title = root.querySelector('.feedback-eval-panel .feedback-panel-title');
+      if (title) title.textContent = '评价列表（共 ' + rows.length + ' 条）';
+    }
+    function toggleFeedbackEvaluationContent(btn, index) {
+      var item = FEEDBACK_DETAIL_EVALUATIONS[index];
+      var row = btn.closest('tr');
+      if (!item || !row) return;
+      var next = row.nextElementSibling;
+      if (next && next.classList.contains('feedback-eval-content-row')) {
+        next.remove();
+        btn.textContent = '查看评价内容';
+        return;
+      }
+      root.querySelectorAll('.feedback-eval-content-row').forEach(function (openRow) { openRow.remove(); });
+      root.querySelectorAll('[data-action="view-feedback-eval-detail"]').forEach(function (openBtn) { openBtn.textContent = '查看评价内容'; });
+      var detailRow = document.createElement('tr');
+      detailRow.className = 'feedback-eval-content-row';
+      detailRow.innerHTML = '<td colspan="5"><div class="feedback-eval-inline-content">' + escapeHtml(item.text || '') + '</div></td>';
+      row.insertAdjacentElement('afterend', detailRow);
+      btn.textContent = '收起评价内容';
+    }
+    function filterRows() {
+      renderRows(getVisibleRows());
     }
     function resetForm() {
       root.querySelector('[data-field="evaluator"]').value = '';
+      root.querySelectorAll('[data-feedback-tag-select] input[type="checkbox"]').forEach(function (chk) { chk.checked = false; });
+      updateTagTriggerLabel();
+      closeTagDropdown();
       var drp = root.querySelector('.date-range-picker');
       if (drp && window.DateRangePicker) DateRangePicker.clear(drp);
-      root.querySelectorAll('.feedback-tag-group input[type="checkbox"]').forEach(function (chk) { chk.checked = false; });
-      showEmptyOnly();
+      renderRows(FEEDBACK_DETAIL_EVALUATIONS);
+    }
+    function showScoreResult() {
+      var listView = root.querySelector('.feedback-list-view');
+      var loadingView = root.querySelector('.feedback-score-loading');
+      if (listView) listView.hidden = true;
+      if (loadingView) loadingView.hidden = false;
+      showOnly('.feedback-score-loading');
+      setHeaderState('loading', 'AI 评分中');
+      closeTagDropdown();
+      clearTimeout(root._scoreTimer);
+      root._scoreTimer = setTimeout(function () {
+        var report = feedbackCreateReport(regName);
+        feedbackSaveReport(report);
+        renderReport(report, false);
+      }, 1200);
+    }
+    function showListView() {
+      if (root.closest('.pageContent.is-feedback-score-page')) {
+        closeFeedbackInlineDetailPage();
+        return;
+      }
+      clearTimeout(root._scoreTimer);
+      showOnly('.feedback-list-view');
+      setHeaderState('list', '评价列表（共 ' + root.querySelectorAll('.feedback-eval-table tbody tr:not(.feedback-detail-empty-row)').length + ' 条）');
+    }
+    function bindFeedbackPanelResize() {
+      var handle = root.querySelector('.feedback-resize-handle');
+      var layout = root.querySelector('.feedback-detail-layout');
+      if (!handle || !layout || handle.dataset.bound === '1') return;
+      handle.dataset.bound = '1';
+      handle.addEventListener('mousedown', function (e) {
+        if (!root.closest('.pageContent.is-feedback-score-page')) return;
+        e.preventDefault();
+        var rect = layout.getBoundingClientRect();
+        layout.classList.add('is-resizing');
+        document.body.classList.add('is-feedback-resizing');
+        function onMove(moveEvent) {
+          var width = moveEvent.clientX - rect.left;
+          var maxWidth = Math.max(360, rect.width - 520);
+          width = Math.min(Math.max(width, 260), maxWidth);
+          layout.style.setProperty('--feedback-doc-width', width + 'px');
+        }
+        function onUp() {
+          layout.classList.remove('is-resizing');
+          document.body.classList.remove('is-feedback-resizing');
+          document.removeEventListener('mousemove', onMove);
+          document.removeEventListener('mouseup', onUp);
+        }
+        document.addEventListener('mousemove', onMove);
+        document.addEventListener('mouseup', onUp);
+      });
     }
     if (window.DateRangePicker) DateRangePicker.init(modal);
-    root.querySelector('[data-action="fb-detail-search"]')?.addEventListener('click', showEmptyOnly);
+    root.querySelector('[data-feedback-tag-trigger]')?.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var wrap = root.querySelector('[data-feedback-tag-select]');
+      var dropdown = root.querySelector('.feedback-multi-dropdown');
+      if (!wrap || !dropdown) return;
+      var willOpen = dropdown.hidden;
+      dropdown.hidden = !willOpen;
+      wrap.classList.toggle('open', willOpen);
+    });
+    root.querySelector('.feedback-multi-dropdown')?.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+    root.querySelectorAll('[data-feedback-tag-select] input[type="checkbox"]').forEach(function (chk) {
+      chk.addEventListener('change', updateTagTriggerLabel);
+    });
+    document.addEventListener('click', closeTagDropdown);
+    root.querySelector('[data-action="fb-detail-search"]')?.addEventListener('click', filterRows);
     root.querySelector('[data-action="fb-detail-reset"]')?.addEventListener('click', resetForm);
+    root.querySelector('.feedback-list-view')?.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-action="view-feedback-eval-detail"], [data-action="edit-feedback-tags"]');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var index = parseInt(btn.getAttribute('data-eval-index') || '-1', 10);
+      if (btn.getAttribute('data-action') === 'edit-feedback-tags') openFeedbackTagEditor(index);
+      else toggleFeedbackEvaluationContent(btn, index);
+    });
+    root.querySelector('.feedback-score-action')?.addEventListener('click', showScoreResult);
+    root.querySelector('.feedback-back-list')?.addEventListener('click', showListView);
+    root.querySelector('.feedback-history-action')?.addEventListener('click', renderHistoryView);
+    root.querySelector('.feedback-back-history')?.addEventListener('click', renderHistoryView);
+    root.querySelector('.feedback-export-action')?.addEventListener('click', function () { feedbackExportReport(currentReport); });
+    bindFeedbackPanelResize();
+    root.querySelector('.feedback-history-view')?.addEventListener('click', function (e) {
+      var actionEl = e.target.closest('[data-action]');
+      if (!actionEl) return;
+      e.preventDefault();
+      var reportId = actionEl.closest('tr')?.getAttribute('data-report-id');
+      var report = findHistoryReport(reportId);
+      if (!report) return;
+      if (actionEl.getAttribute('data-action') === 'view-history-report') renderReport(report, true);
+      if (actionEl.getAttribute('data-action') === 'export-history-report') feedbackExportReport(report);
+    });
+    bindScoreCardDetailButtons(root);
+    bindScorePagination(root.querySelector('.feedback-score-result'));
+    renderScorePagination(root.querySelector('.feedback-score-result'));
+    root.querySelectorAll('[data-action="toggle-feedback-doc"]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        root.querySelector('.feedback-detail-layout')?.classList.toggle('is-doc-collapsed');
+      });
+    });
+    setHeaderState('list', '评价列表（共 ' + root.querySelectorAll('.feedback-eval-table tbody tr:not(.feedback-detail-empty-row)').length + ' 条）');
   }
 
   function relationGraphHtml() {
@@ -6009,15 +6804,26 @@
             silentOk: true,
           });
         } else {
-          openModal('详情', feedbackPageDetailHtml(regName), '', null, {
+          openModal('评价详情', feedbackPageDetailHtml(regName), '', null, {
             hideFooter: true,
             size: 'xlarge',
             silentOk: true,
-            afterOpen: bindFeedbackPageDetailModal,
+            afterOpen: function (modal) {
+              bindFeedbackPageDetailModal(modal);
+              modal.querySelector('.feedback-detail-modal')?.classList.add('is-feedback-view-dialog');
+            },
           });
         }
         return;
       }
+      case 'score-feedback': {
+        var scoreRegName = info.split(' | ')[4] || getFeedbackName(el) || '';
+        openFeedbackInlineScorePage(scoreRegName);
+        return;
+      }
+      case 'feedback-back-page':
+        closeFeedbackInlineDetailPage();
+        return;
       case 'toggle-feedback-text': {
         var wrap = el.closest('.feedback-content-wrap');
         if (!wrap) return;
