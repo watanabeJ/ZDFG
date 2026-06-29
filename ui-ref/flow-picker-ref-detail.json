@@ -1,0 +1,162 @@
+{
+  "modal": {
+    "width": 1200,
+    "height": 502
+  },
+  "title": {
+    "text": "选择流程",
+    "fontSize": "16px"
+  },
+  "bodyPadding": "0px",
+  "filters": [
+    {
+      "label": "流程名称",
+      "inputPlaceholder": "请输入",
+      "inputWidth": 159
+    },
+    {
+      "label": "层级",
+      "inputPlaceholder": "",
+      "inputWidth": 156,
+      "selectPlaceholder": "请选择",
+      "selectWidth": 180
+    }
+  ],
+  "selectedText": "选择流程流程名称层级请选择查询重置已选：0选 择序号流程名称业务能力类别性质层级状态       1MP04.01.02.03.01 非招标采购（工程、服务）-",
+  "selectedHtml": "<div class=\"ant-modal css-17qu5tx\" role=\"document\" style=\"width: 1200px; transform-origin: -360px -100px;\"><div tabindex=\"0\" style=\"outline: none;\"><div class=\"ant-modal-content\"><button type=\"button\" aria-label=\"Close\" class=\"ant-modal-close\"><span class=\"ant-modal-close-x\"><span role=\"img\" aria-label=\"close\" class=\"anticon anticon-close ant-modal-close-icon\"><svg focusable=\"false\" data-icon=\"clo",
+  "headers": [
+    {
+      "text": "",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 48,
+      "height": 39
+    },
+    {
+      "text": "序号",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 60,
+      "height": 39
+    },
+    {
+      "text": "流程名称",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 360,
+      "height": 39
+    },
+    {
+      "text": "业务能力类别",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 252,
+      "height": 39
+    },
+    {
+      "text": "性质",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 80,
+      "height": 39
+    },
+    {
+      "text": "层级",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 100,
+      "height": 39
+    },
+    {
+      "text": "状态",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 252,
+      "height": 39
+    },
+    {
+      "text": "",
+      "bg": "rgb(250, 250, 250)",
+      "color": "rgba(0, 0, 0, 0.88)",
+      "fontWeight": "600",
+      "fontSize": "14px",
+      "padding": "8px",
+      "width": 12,
+      "height": 39
+    }
+  ],
+  "tdSample": [
+    {
+      "text": "",
+      "color": "rgb(83, 99, 135)",
+      "padding": "0px",
+      "fontSize": "0px"
+    },
+    {
+      "text": "",
+      "color": "rgb(83, 99, 135)",
+      "padding": "0px",
+      "fontSize": "0px"
+    },
+    {
+      "text": "",
+      "color": "rgb(83, 99, 135)",
+      "padding": "0px",
+      "fontSize": "0px"
+    },
+    {
+      "text": "",
+      "color": "rgb(83, 99, 135)",
+      "padding": "0px",
+      "fontSize": "0px"
+    },
+    {
+      "text": "",
+      "color": "rgb(83, 99, 135)",
+      "padding": "0px",
+      "fontSize": "0px"
+    },
+    {
+      "text": "",
+      "color": "rgb(83, 99, 135)",
+      "padding": "0px",
+      "fontSize": "0px"
+    },
+    {
+      "text": "",
+      "color": "rgb(83, 99, 135)",
+      "padding": "0px",
+      "fontSize": "0px"
+    }
+  ],
+  "statusTag": null,
+  "pagination": {
+    "html": "<ul unselectable=\"on\" size=\"small\" class=\"ant-pagination ant-pagination-mini ant-table-pagination ant-table-pagination-right css-17qu5tx\"><li class=\"ant-pagination-total-text\"><div>共 3304 条</div></li><li title=\"上一页\" class=\"ant-pagination-prev ant-pagination-disabled\" aria-disabled=\"true\"><button class=\"ant-pagination-item-link\" type=\"button\" tabindex=\"-1\" disabled=\"\"><span role=\"img\" aria-label=\"left\" class=\"anticon anticon-left\"><svg focusable=\"false\" data-icon=\"left\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"64 64 896 896\"><path d=\"M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z\"></path></svg><!----></span></button></li><li t",
+    "text": "共 3304 条\n1\n2\n3\n4\n5\n•••\n111\n30 条/页\n跳至页",
+    "display": "flex",
+    "justifyContent": "flex-end"
+  },
+  "footer": null,
+  "bodySnippet": "<div data-v-88a216b3=\"\" class=\"ant-flex css-17qu5tx ant-flex-align-stretch ant-flex-vertical\" style=\"gap: 12px;\"><div data-v-88a216b3=\"\" class=\"ant-card css-17qu5tx ant-card-bordered ant-card-small\"><!----><!----><div class=\"ant-card-body\"><form data-v-88a216b3=\"\" class=\"ant-form ant-form-horizontal css-17qu5tx search-form\"><div data-v-88a216b3=\"\" class=\"ant-flex css-17qu5tx ant-flex-justify-space-between\"><div data-v-88a216b3=\"\" class=\"ant-flex css-17qu5tx ant-flex-wrap-wrap ant-flex-align-flex-start\" style=\"gap: 12px;\"><div data-v-88a216b3=\"\" class=\"ant-form-item css-17qu5tx\"><div class=\"ant-row ant-form-item-row css-17qu5tx\"><div class=\"ant-col ant-form-item-label css-17qu5tx\"><label class=\"\" title=\"流程名称\">流程名称</label></div><div class=\"ant-col ant-form-item-control css-17qu5tx\"><div class=\"ant-form-item-control-input\"><div class=\"ant-form-item-control-input-content\"><span data-v-88a216b3=\"\" class=\"ant-input-affix-wrapper css-17qu5tx\"><!----><input type=\"text\" class=\"ant-input css-17qu5tx\" placeholder=\"请输入\" value=\"\"><span class=\"ant-input-suffix\"><span class=\"ant-input-clear-icon-hidden ant-input-clear-icon\" role=\"button\" tabindex=\"-1\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" fill-rule=\"evenodd\" viewBox=\"64 64 896 896\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04"
+}

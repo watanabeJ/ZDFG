@@ -1,0 +1,18 @@
+[
+  {
+    "page": "notice",
+    "modal": "发布通知",
+    "type": "modal-labels-ref-gap",
+    "missingInRef": [
+      "通知层级",
+      "类型",
+      "收件人",
+      "选择部门",
+      "选择用户",
+      "通知标题",
+      "通知内容",
+      "截止时间"
+    ],
+    "refLabels": []
+  }
+]

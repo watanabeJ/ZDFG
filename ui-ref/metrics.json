@@ -1,0 +1,142 @@
+{
+  "cockpit": {
+    "sidebar": {
+      "width": "220px",
+      "height": "1028px",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "0px"
+    },
+    "menuSelected": {
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(0, 172, 255)",
+      "html": "<li class=\"ant-menu-item ant-menu-item-selected\" data-menu-id=\"00001\" aria-disabled=\"false\" role=\"menuitem\" tabindex=\"-1\" style=\"padding-left: 24px;\"><span role=\"img\" aria-label=\"dashboard\" class=\"anticon anticon-dashboard ant-menu-item-icon\"><svg focusable=\"false\" class=\"\" data-icon=\"dashboard\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"64 64 896 896\"><path d=\"M924.8 385.6a446.7 446.7 0 00-96-142.4 446.7 446.7 0 00-142.4-96C631.1 123.8 572.5 112 512 112s-119.1 11.8"
+    },
+    "searchBar": null,
+    "tableTh": null
+  },
+  "zdSearch": {
+    "sidebar": {
+      "width": "220px",
+      "height": "1028px",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "0px"
+    },
+    "menuSelected": {
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(0, 172, 255)",
+      "html": "<li class=\"ant-menu-item ant-menu-item-selected\" data-menu-id=\"00002\" aria-disabled=\"false\" role=\"menuitem\" tabindex=\"-1\" style=\"padding-left: 24px;\"><span role=\"img\" aria-label=\"file-excel\" class=\"anticon anticon-file-excel ant-menu-item-icon\"><svg focusable=\"false\" class=\"\" data-icon=\"file-excel\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"64 64 896 896\"><path d=\"M854.6 288.6L639.4 73.4c-6-6-14.1-9.4-22.6-9.4H192c-17.7 0-32 14.3-32 32v832c0 17.7 14.3 32 32 32h640c1"
+    },
+    "searchBar": {
+      "width": "1660px",
+      "height": "136px",
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "28px 20px"
+    },
+    "tableTh": null
+  },
+  "flowSearch": {
+    "sidebar": {
+      "width": "220px",
+      "height": "1028px",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "0px"
+    },
+    "menuSelected": {
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(0, 172, 255)",
+      "html": "<li class=\"ant-menu-item ant-menu-item-selected\" data-menu-id=\"00003\" aria-disabled=\"false\" role=\"menuitem\" tabindex=\"-1\" style=\"padding-left: 24px;\"><span role=\"img\" aria-label=\"file-pdf\" class=\"anticon anticon-file-pdf ant-menu-item-icon\"><svg focusable=\"false\" class=\"\" data-icon=\"file-pdf\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"64 64 896 896\"><path d=\"M531.3 574.4l.3-1.4c5.8-23.9 13.1-53.7 7.4-80.7-3.8-21.3-19.5-29.6-32.9-30.2-15.8-.7-29.9 8.3-33.4 21.4-6.6 2"
+    },
+    "searchBar": {
+      "width": "1660px",
+      "height": "136px",
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "28px 20px"
+    },
+    "tableTh": {
+      "bg": "rgb(65, 136, 220)",
+      "color": "rgb(255, 255, 255)",
+      "padding": "16px 8px"
+    }
+  },
+  "feedback": {
+    "sidebar": {
+      "width": "220px",
+      "height": "1028px",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "0px"
+    },
+    "menuSelected": {
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(0, 172, 255)",
+      "html": "<li class=\"ant-menu-item ant-menu-item-selected\" data-menu-id=\"00011\" aria-disabled=\"false\" role=\"menuitem\" tabindex=\"-1\" style=\"padding-left: 24px;\"><span role=\"img\" aria-label=\"message\" class=\"anticon anticon-message ant-menu-item-icon\"><svg focusable=\"false\" class=\"\" data-icon=\"message\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"64 64 896 896\"><path d=\"M464 512a48 48 0 1096 0 48 48 0 10-96 0zm200 0a48 48 0 1096 0 48 48 0 10-96 0zm-400 0a48 48 0 1096 0 48 48 0 10-"
+    },
+    "searchBar": null,
+    "tableTh": {
+      "bg": "rgb(65, 136, 220)",
+      "color": "rgb(255, 255, 255)",
+      "padding": "12px 8px"
+    }
+  },
+  "institutional": {
+    "sidebar": {
+      "width": "220px",
+      "height": "1028px",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "0px"
+    },
+    "menuSelected": {
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(0, 172, 255)",
+      "html": "<li role=\"menuitem\" tabindex=\"-1\" class=\"ant-menu-item ant-menu-item-selected\" data-menu-id=\"00005001\" aria-disabled=\"false\" style=\"padding-left: 48px;\"><!----><span class=\"ant-menu-title-content\">制度维护</span></li>"
+    },
+    "searchBar": {
+      "width": "1640px",
+      "height": "40px",
+      "bg": "rgb(246, 248, 252)",
+      "color": "rgb(83, 99, 135)",
+      "fontSize": "14px",
+      "padding": "10px"
+    },
+    "tableTh": {
+      "bg": "rgb(65, 136, 220)",
+      "color": "rgb(255, 255, 255)",
+      "padding": "16px 8px"
+    }
+  },
+  "deptMain": {
+    "sidebar": {
+      "width": "220px",
+      "height": "1028px",
+      "bg": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "padding": "0px"
+    },
+    "menuSelected": {
+      "bg": "rgb(0, 72, 157)",
+      "color": "rgb(0, 172, 255)",
+      "html": "<li role=\"menuitem\" tabindex=\"-1\" class=\"ant-menu-item ant-menu-item-selected\" data-menu-id=\"00005006\" aria-disabled=\"false\" style=\"padding-left: 48px;\"><!----><span class=\"ant-menu-title-content\">组织机构维护</span></li>"
+    },
+    "searchBar": {
+      "width": "1360px",
+      "height": "40px",
+      "bg": "rgb(246, 248, 252)",
+      "color": "rgb(83, 99, 135)",
+      "fontSize": "14px",
+      "padding": "10px"
+    },
+    "tableTh": {
+      "bg": "rgb(65, 136, 220)",
+      "color": "rgb(255, 255, 255)",
+      "padding": "16px 8px"
+    }
+  }
+}

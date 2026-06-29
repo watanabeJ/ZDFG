@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文档预览</title>
+  <script src="vendor/docx-preview.min.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; background: #525659; }
+    .pdf-frame { width: 100%; height: 100%; border: 0; display: block; }
+    #docx-root { padding: 16px; min-height: 100%; box-sizing: border-box; }
+    #docx-container { background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); margin: 0 auto; }
+    .preview-loading, .preview-error { color: #fff; text-align: center; padding: 40px 16px; font-size: 14px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div id="preview-root"></div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var src = params.get('src');
+      var ext = (params.get('ext') || 'pdf').toLowerCase();
+      var root = document.getElementById('preview-root');
+
+      function resolveCandidates(url) {
+        var list = [url];
+        if (url && url.indexOf('blob:') !== 0 && url.indexOf('http') !== 0) {
+          if (url.indexOf('assets/') !== 0) list.push('assets/' + url);
+          if (url.indexOf('demo/') === 0) list.push('../assets/' + url);
+        }
+        return list.filter(function (item, index, arr) { return item && arr.indexOf(item) === index; });
+      }
+
+      function fetchFirst(urls) {
+        var index = 0;
+        function next() {
+          if (index >= urls.length) return Promise.reject(new Error('all failed'));
+          var url = urls[index++];
+          return fetch(url).then(function (res) {
+            if (!res.ok) throw new Error('http ' + res.status);
+            return res.blob();
+          }).catch(next);
+        }
+        return next();
+      }
+
+      if (!src) {
+        root.innerHTML = '<p class="preview-error">未指定预览文件</p>';
+        return;
+      }
+
+      if (ext === 'pdf') {
+        root.innerHTML = '<iframe class="pdf-frame" src="' + src + '#toolbar=0&navpanes=0" title="PDF 预览"></iframe>';
+        return;
+      }
+
+      if (ext === 'doc' || ext === 'docx') {
+        root.innerHTML = '<div id="docx-root"><p class="preview-loading">正在加载 Word 文档…</p><div id="docx-container"></div></div>';
+        fetchFirst(resolveCandidates(src)).then(function (blob) {
+          var loading = root.querySelector('.preview-loading');
+          if (loading) loading.remove();
+          var container = document.getElementById('docx-container');
+          if (!window.docx || !container) throw new Error('preview unavailable');
+          return window.docx.renderAsync(blob, container, null, {
+            className: 'docx',
+            inWrapper: true,
+            ignoreWidth: false,
+            ignoreHeight: false,
+          });
+        }).catch(function () {
+          root.innerHTML = '<p class="preview-error">Word 文档预览失败，请下载原件查看<br><small>提示：请通过本地 Web 服务访问本系统（勿直接用 file:// 打开）</small></p>';
+        });
+        return;
+      }
+
+      root.innerHTML = '<p class="preview-error">暂不支持该格式在线预览</p>';
+    })();
+  </script>
+</body>
+</html>

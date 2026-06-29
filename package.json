@@ -1,0 +1,13 @@
+{
+  "scripts": {
+    "build:comparison-demo": "node scripts/create-comparison-demo-files.js && node generate-pages.js"
+  },
+  "dependencies": {
+    "playwright": "^1.60.0"
+  },
+  "devDependencies": {
+    "docx": "^9.7.1",
+    "pdfjs-dist": "^3.11.174",
+    "pdfkit": "^0.19.1"
+  }
+}

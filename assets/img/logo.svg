@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="36px" height="30px" viewBox="0 0 36 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 12</title>
+    <defs>
+        <radialGradient cx="35.0952148%" cy="13.684082%" fx="35.0952148%" fy="13.684082%" r="18.4107108%" id="radialGradient-1">
+            <stop stop-color="#FFFFFF" offset="0%"></stop>
+            <stop stop-color="#EDEDED" offset="100%"></stop>
+        </radialGradient>
+        <circle id="path-2" cx="15" cy="15" r="15"></circle>
+        <linearGradient x1="24.7229288%" y1="4.82376453%" x2="79.731786%" y2="88.1824582%" id="linearGradient-4">
+            <stop stop-color="#FFFFFF" stop-opacity="0" offset="0%"></stop>
+            <stop stop-color="#C4C4C4" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="24.7229288%" y1="4.82376453%" x2="79.731786%" y2="88.1824582%" id="linearGradient-5">
+            <stop stop-color="#FFFFFF" offset="0%"></stop>
+            <stop stop-color="#FFFFFF" stop-opacity="0" offset="100%"></stop>
+        </linearGradient>
+        <filter x="-25.3%" y="-36.0%" width="150.5%" height="172.1%" filterUnits="objectBoundingBox" id="filter-6">
+            <feGaussianBlur stdDeviation="2" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+        <linearGradient x1="100%" y1="69.2937256%" x2="8.31363076%" y2="31.6194909%" id="linearGradient-7">
+            <stop stop-color="#00C7F4" offset="0%"></stop>
+            <stop stop-color="#00489D" offset="50.4843012%"></stop>
+            <stop stop-color="#70059D" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-8">
+            <stop stop-color="#63EEFF" offset="0%"></stop>
+            <stop stop-color="#00C4FF" offset="100%"></stop>
+        </linearGradient>
+        <filter x="-360.0%" y="-160.0%" width="820.0%" height="420.0%" filterUnits="objectBoundingBox" id="filter-9">
+            <feGaussianBlur stdDeviation="3" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+        <filter x="-360.0%" y="-160.0%" width="820.0%" height="420.0%" filterUnits="objectBoundingBox" id="filter-10">
+            <feGaussianBlur stdDeviation="3" in="SourceGraphic"></feGaussianBlur>
+        </filter>
+    </defs>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="问答系统03_03" transform="translate(-366, -173)">
+            <g id="编组-3" transform="translate(20, 69)">
+                <g id="编组-6" transform="translate(349, 20)">
+                    <g id="编组-12" transform="translate(0, 84)">
+                        <g id="椭圆形">
+                            <mask id="mask-3" fill="white">
+                                <use xlink:href="#path-2"></use>
+                            </mask>
+                            <use id="蒙版" fill="url(#radialGradient-1)" xlink:href="#path-2"></use>
+                            <circle fill="url(#linearGradient-4)" mask="url(#mask-3)" cx="15" cy="15" r="14.375"></circle>
+                            <circle fill="url(#linearGradient-5)" mask="url(#mask-3)" cx="15" cy="15" r="14.375"></circle>
+                        </g>
+                        <path d="M9.71702645,7.31595404 C11.6273468,7.02198468 13.388338,6.875 15,6.875 C16.611662,6.875 18.3726532,7.02198468 20.2829736,7.31595404 L20.282972,7.31596404 C24.0754799,7.89957355 26.875,11.1628506 26.875,15 C26.875,18.9166197 24.0819631,22.2762994 20.2312242,22.991645 C18.3311022,23.3446269 16.5873609,23.5211182 15,23.5211182 C13.4126391,23.5211182 11.6688978,23.3446269 9.76877597,22.9916443 L9.76877585,22.991645 C5.91803689,22.2762994 3.125,18.9166197 3.125,15 C3.125,11.1628506 5.92452014,7.89957355 9.71702799,7.31596404 Z" id="矩形" fill="#636363" filter="url(#filter-6)"></path>
+                        <path d="M15,7.175 C16.3774316,7.175 17.8682198,7.28767031 19.4631345,7.50965516 L20.0852491,7.60083978 C21.6644235,7.84385079 23.0368612,8.64475943 24.0145053,9.78435603 C24.9921495,10.9239526 25.575,12.4022372 25.575,14 C25.575,15.6451102 24.9884159,17.1732538 23.9974723,18.365237 C23.0065287,19.5572203 21.6112256,20.4130432 19.9937879,20.713512 C18.1799092,21.0504726 16.5154331,21.2211182 15,21.2211182 C13.6565737,21.2211182 12.1958073,21.0869234 10.6174598,20.8216963 L10.0010603,20.7125529 C8.38581134,20.4112251 6.99241894,19.5559544 6.00252768,18.365237 C5.01158408,17.1732538 4.425,15.6451102 4.425,14 C4.425,12.4022372 5.00785054,10.9239526 5.98549467,9.78435603 C6.9631388,8.64475943 8.33557652,7.84385079 9.91475762,7.60083874 C11.7535775,7.31786236 13.4485949,7.175 15,7.175 Z" id="矩形" stroke="url(#linearGradient-7)" stroke-width="2.6" fill="#120B27"></path>
+                        <g id="编组-5" transform="translate(10.625, 10.875)" fill="url(#linearGradient-8)">
+                            <rect id="矩形" filter="url(#filter-9)" x="0" y="0" width="2.5" height="5.625"></rect>
+                            <rect id="矩形" filter="url(#filter-10)" x="6.25" y="0" width="2.5" height="5.625"></rect>
+                            <rect id="矩形" x="0" y="0" width="2.5" height="5.625"></rect>
+                            <rect id="矩形" x="6.25" y="0" width="2.5" height="5.625"></rect>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

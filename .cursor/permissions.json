@@ -1,0 +1,30 @@
+{
+  "mcpAllowlist": [
+    "*:*",
+    "agentchatbus:*",
+    "user-agentchatbus:*"
+  ],
+  "terminalAllowlist": [
+    "curl",
+    "python",
+    "node",
+    "git",
+    "npm",
+    "npx",
+    "powershell",
+    "pwsh",
+    "cd",
+    "Set-Location",
+    "Invoke-WebRequest",
+    "Get-ChildItem",
+    "Stop-Process",
+    "Select-Object"
+  ],
+  "autoRun": {
+    "allow_instructions": [
+      "AgentChatBus 是本机 127.0.0.1:39765 上的本地协作总线。所有 MCP 工具及 curl/python 本地 API 查询自动执行。",
+      "制度法规系统项目内的 audit-*.js、generate-pages.js、check-bus-status.py、agentchatbus-keepalive.py、agentchatbus-dispatcher.py 自动执行。",
+      "AgentChatBus 自动派单后台任务：终端/node/python/MCP 调用默认自动批准，无需人工点击。"
+    ]
+  }
+}

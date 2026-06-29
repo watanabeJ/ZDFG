@@ -1,0 +1,3 @@
+# Cursor User API Key (crsr_... or cursor_...)
+# Get one at: https://cursor.com/dashboard?tab=integrations
+# Then run: python scripts/setup-cursor-api-key.py

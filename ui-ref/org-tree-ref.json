@@ -1,0 +1,219 @@
+{
+  "noticeDeptPicker": {
+    "title": "发布通知",
+    "search": "",
+    "width": 1920,
+    "height": 1080,
+    "treeNodes": [],
+    "selectAllLinks": [],
+    "text": "发布通知\n通知层级\n集团公司\n分公司\n类型\n请选择\n收件人\n所有人\n按部门\n指定用户\n选择部门\n请选择部门\n含所选部门的所有子部门\n通知标题\n0 / 100\n通知内容\n截止时间\n非必填，留空表示永不过期\n发 布\n取 消"
+  },
+  "declarationDeptPicker": {
+    "title": "请选择",
+    "search": "关键字搜索",
+    "width": 1920,
+    "height": 1080,
+    "treeNodes": [
+      {
+        "text": "",
+        "checkbox": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "西南油气田公司",
+        "checkbox": false,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "所属单位全选",
+        "checkbox": false,
+        "expanded": true,
+        "level": 0,
+        "selectAll": true
+      },
+      {
+        "text": "四川川港燃气有限责任公司",
+        "checkbox": true,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "物资采购管理部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "华欣公司",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "达州天然气公司",
+        "checkbox": true,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "生产管道技术部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "市场营销部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "质量安全环保部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "综合办公室",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "财务资产部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "渝川公司",
+        "checkbox": true,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      }
+    ],
+    "selectAllLinks": [
+      {
+        "parent": "全选"
+      }
+    ],
+    "text": "请选择\n西南油气田公司\n所属单位\n全选\n四川川港燃气有限责任公司\n物资采购管理部\n华欣公司\n达州天然气公司\n生产管道技术部\n市场营销部\n质量安全环保部\n综合办公室\n财务资产部\n渝川公司\n取 消确 定"
+  },
+  "unitDeclarationDeptPicker": {
+    "title": "请选择",
+    "search": "关键字搜索",
+    "width": 1920,
+    "height": 1080,
+    "treeNodes": [
+      {
+        "text": "",
+        "checkbox": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "西南油气田公司",
+        "checkbox": false,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "所属单位全选",
+        "checkbox": false,
+        "expanded": true,
+        "level": 0,
+        "selectAll": true
+      },
+      {
+        "text": "四川川港燃气有限责任公司",
+        "checkbox": true,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "物资采购管理部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "华欣公司",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "达州天然气公司",
+        "checkbox": true,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "生产管道技术部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "市场营销部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "质量安全环保部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "综合办公室",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "财务资产部",
+        "checkbox": true,
+        "expanded": false,
+        "level": 0,
+        "selectAll": false
+      },
+      {
+        "text": "渝川公司",
+        "checkbox": true,
+        "expanded": true,
+        "level": 0,
+        "selectAll": false
+      }
+    ],
+    "selectAllLinks": [
+      {
+        "parent": "全选"
+      }
+    ],
+    "text": "请选择\n西南油气田公司\n所属单位\n全选\n四川川港燃气有限责任公司\n物资采购管理部\n华欣公司\n达州天然气公司\n生产管道技术部\n市场营销部\n质量安全环保部\n综合办公室\n财务资产部\n渝川公司\n取 消确 定"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "breadcrumb": "当前位置：",
+  "mainText": "业务名称\n状态\n有效\n查询\n重置\n返回\n新增业务板块\n导出\n\t业务名称\t状态\t是否开启\t作用位置\t操作\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\n\n\t\n战略管理\n\t有效\t\n\t制度、流程\t\n修改\n新增\n\n\n\t\n核心业务\n\t有效\t\n\t制度、流程\t\n修改\n新增\n\n\n\t\n管理支持\n\t有效\t\n\t制度、流程\t\n修改\n新增\n\n\n\t\n党建业务\n\t有效\t\n\t制度\t\n修改\n新增",
+  "tableHeaders": [
+    "业务名称",
+    "状态",
+    "是否开启",
+    "作用位置",
+    "操作"
+  ]
+}

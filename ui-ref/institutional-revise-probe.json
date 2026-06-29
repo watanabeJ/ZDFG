@@ -1,0 +1,239 @@
+{
+  "title": "修订制度",
+  "width": "800px",
+  "labels": [
+    {
+      "text": "修订前制度名称",
+      "required": false,
+      "title": "修订前制度名称"
+    },
+    {
+      "text": "制度名称",
+      "required": true,
+      "title": "制度名称"
+    },
+    {
+      "text": "修订前制度文号",
+      "required": false,
+      "title": "修订前制度文号"
+    },
+    {
+      "text": "制度文号",
+      "required": true,
+      "title": "制度文号"
+    },
+    {
+      "text": "发布时间",
+      "required": false,
+      "title": "发布时间"
+    },
+    {
+      "text": "制度分类",
+      "required": true,
+      "title": "制度分类"
+    },
+    {
+      "text": "制度性质",
+      "required": true,
+      "title": "制度性质"
+    },
+    {
+      "text": "对应计划",
+      "required": true,
+      "title": "对应计划"
+    },
+    {
+      "text": "业务流程",
+      "required": false,
+      "title": "业务流程"
+    },
+    {
+      "text": "归口部门",
+      "required": true,
+      "title": "归口部门"
+    },
+    {
+      "text": "上位制度",
+      "required": false,
+      "title": "上位制度"
+    },
+    {
+      "text": "业务能力类别",
+      "required": true,
+      "title": "业务能力类别"
+    },
+    {
+      "text": "业务板块",
+      "required": false,
+      "title": "业务板块"
+    },
+    {
+      "text": "创建细则单位",
+      "required": false,
+      "title": "创建细则单位"
+    },
+    {
+      "text": "公开类型",
+      "required": true,
+      "title": "公开类型"
+    }
+  ],
+  "items": [
+    {
+      "label": "修订前制度名称",
+      "hasTextarea": true,
+      "hasSelect": false,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "",
+      "counter": "",
+      "text": "修订前制度名称"
+    },
+    {
+      "label": "制度名称",
+      "hasTextarea": false,
+      "hasSelect": false,
+      "hasTreeSelect": false,
+      "hasPicker": true,
+      "hasTags": false,
+      "col": "",
+      "counter": "2 / 50",
+      "text": "制度名称\n2 / 50"
+    },
+    {
+      "label": "修订前制度文号",
+      "hasTextarea": true,
+      "hasSelect": false,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "",
+      "counter": "",
+      "text": "修订前制度文号"
+    },
+    {
+      "label": "制度文号",
+      "hasTextarea": false,
+      "hasSelect": false,
+      "hasTreeSelect": false,
+      "hasPicker": true,
+      "hasTags": false,
+      "col": "",
+      "counter": "2 / 30",
+      "text": "制度文号\n2 / 30"
+    },
+    {
+      "label": "发布时间",
+      "hasTextarea": false,
+      "hasSelect": false,
+      "hasTreeSelect": false,
+      "hasPicker": true,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "发布时间"
+    },
+    {
+      "label": "制度分类",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "制度分类\n行政制度"
+    },
+    {
+      "label": "制度性质",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "制度性质\n重要"
+    },
+    {
+      "label": "对应计划",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "对应计划\n《西南油气田分公司重点专项工作考核实施细则（试行）》"
+    },
+    {
+      "label": "业务流程",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": true,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "业务流程\n请选择"
+    },
+    {
+      "label": "归口部门",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "归口部门\n办公室"
+    },
+    {
+      "label": "上位制度",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": true,
+      "col": "",
+      "text": "上位制度\n《中国石油天然气集团有限公司节能节水统计管理细则》（质安〔2020〕8号）\n《中国石油天然气集团有限公司管理创新管理办法（暂行）》（中油企管〔2018〕79号）"
+    },
+    {
+      "label": "业务能力类别",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": true,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "业务能力类别\n8.造价管理"
+    },
+    {
+      "label": "业务板块",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "业务板块\n管理支持"
+    },
+    {
+      "label": "创建细则单位",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": true,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "创建细则单位\n蜀南气矿"
+    },
+    {
+      "label": "公开类型",
+      "hasTextarea": false,
+      "hasSelect": true,
+      "hasTreeSelect": false,
+      "hasPicker": false,
+      "hasTags": false,
+      "col": "ant-col ant-col-7 ant-form-item-label css-17qu5tx",
+      "text": "公开类型\n涉密"
+    }
+  ],
+  "bodyText": "修订前制度名称\n制度名称\n2 / 50\n修订前制度文号\n制度文号\n2 / 30\n发布时间\n制度分类\n行政制度\n制度性质\n重要\n对应计划\n《西南油气田分公司重点专项工作考核实施细则（试行）》\n业务流程\n请选择\n归口部门\n办公室\n上位制度\n《中国石油天然气集团有限公司节能节水统计管理细则》（质安〔2020〕8号）\n《中国石油天然气集团有限公司管理创新管理办法（暂行）》（中油企管〔2018〕79号）\n业务能力类别\n8.造价管理\n业务板块\n管理支持\n创建细则单位\n蜀南气矿\n公开类型\n涉密",
+  "html": "<form class=\"ant-form ant-form-horizontal css-17qu5tx\"><div class=\"ant-row css-17qu5tx\" style=\"margin-left: -12px; margin-right: -12px;\"><div class=\"ant-col ant-col-24 css-17qu5tx\" style=\"padding-left: 12px; padding-right: 12px;\"><div class=\"ant-form-item css-17qu5tx\"><div class=\"ant-row ant-form-item-row css-17qu5tx\"><div class=\"ant-col ant-form-item-label css-17qu5tx\" style=\"width: 106px;\"><label class=\"\" title=\"修订前制度名称\">修订前制度名称</label></div><div class=\"ant-col ant-col-22 ant-form-item-control css-17qu5tx\"><div class=\"ant-form-item-control-input\"><div class=\"ant-form-item-control-input-content\"><div class=\"ant-input-textarea ant-input-textarea-show-count ant-input-textarea-in-form-item ant-input-textarea-show-count css-17qu5tx\" data-count=\"8\" style=\"width: 100%;\"><textarea disabled=\"\" class=\"ant-input css-17qu5tx ant-input-disabled\" value=\"《121233》\" style=\"width: 100%;\"></textarea><!----></div></div></div><!----><!----></div></div><!----></div></div><div class=\"ant-col ant-col-24 css-17qu5tx\" style=\"padding-left: 12px; padding-right: 12px;\"><div class=\"ant-form-item css-17qu5tx\"><div class=\"ant-row ant-form-item-row css-17qu5tx\"><div class=\"ant-col ant-form-item-label css-17qu5tx\" style=\"width: 106px;\"><label for=\"form_item_zdName\" class=\"ant-form-item-required\" title=\"制度名称\">制度名称</label></div><div class=\"ant-col ant-col-22 ant-form-item-control css-17qu5tx\"><div class=\"ant-form-item-control-input\"><div class=\"ant-form-item-control-input-content\"><span class=\"ant-input-affix-wrapper ant-input-affix-wrapper-input-with-clear-btn css-17qu5tx\" style=\"width: 100%;\"><!----><input type=\"text\" class=\"ant-input css-17qu5tx\" placeholder=\"请输入\" maxlength=\"50\" id=\"form_item_zdName\" value=\"《》\"><span class=\"ant-input-suffix\"><span class=\"ant-input-clear-icon-has-suffix ant-input-clear-icon\" role=\"button\" tabindex=\"-1\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" fill-rule=\"evenodd\" viewBox=\"64 64 896 896\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg><!----></span></span><span class=\"ant-input-show-count-suffix\">2 / 50</span><!----></span></span></div></div><!----><!----></div></div><!----></div></div><div class=\"ant-col ant-col-24 css-17qu5tx\" style=\"padding-left: 12px; padding-right: 12px;\"><div class=\"ant-form-item css-17qu5tx\"><div class=\"ant-row ant-form-item-row css-17qu5tx\"><div class=\"ant-col ant-form-item-label css-17qu5tx\" style=\"width: 106px;\"><label class=\"\" title=\"修订前制度文号\">修订前制度文号</label></div><div class=\"ant-col ant-col-22 ant-form-item-control css-17qu5tx\"><div class=\"ant-form-item-control-input\"><div class=\"ant-form-item-control-input-content\"><div class=\"ant-input-textarea ant-input-textarea-show-count ant-input-textarea-in-form-item ant-input-textarea-show-count css-17qu5tx\" data-count=\"5\" style=\"width: 100%;\"><textarea disabled=\"\" class=\"ant-input css-17qu5tx ant-input-disabled\" value=\"〔123〕\" style=\"width: 100%;\"></textarea><!----></div></div></div><!----><!----></div></div><!----></div></div><div labelcol=\"[object Object]\" wrappercol=\"[object Object]\" class=\"ant-col ant-col-24 css-17qu5tx\" style=\"padding-left: 12px; padding-right: 12px;\"><div class=\"ant-form-item css-17qu5tx\"><div class=\"ant-row ant-form-item-row css-17qu5tx\"><div class=\"ant-col ant-form-item-label css-17qu5tx\" style=\"width: 106px;\"><label for=\"form_item_zdNumber\" class=\"ant-form-item-required\" title=\"制度文号\">制度文号</label></div><div class=\"ant-col ant-col-22 ant-form-item-control css-17qu5tx\"><div class=\"ant-form-item-control-input\"><div class=\"ant-form-item-control-input-content\"><span class=\"ant-input-affix-wrapper ant-input-affix-wrapper-input-with-clear-btn css-17qu5tx\" style=\"width: 100%;\"><!----><input type=\"text\" class=\"ant-input css-17qu5tx\" placeholder=\"请输入\" maxlength=\"30\" id=\"form_item_zdNumber\" value=\"〔〕\"><span class=\"ant-input-suffix\"><span class=\"ant-input-clear-icon-has-suffix ant-input-clear-icon\" role=\"button\" tabindex=\"-1\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" fill-rule=\"evenodd\" viewBox=\"64 64 896 896\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 00-.05-.06L557.25 512l127.87-127.86c.04-.04.05-.06.05-.08a.12.12 0 000-.07c0-.03-.01-.05-.05-.09l-45.02-45.02a.2.2 0 00-.09-.05.12.12 0 00-.07 0z\"></path></svg><!----></span></span><span class=\"ant-input-show-count-suffix\">2 / 30</span><!----></span></span></div></div><!----><!----></div></div><!----></div></div><div class=\"ant-col ant-col-12 css-17qu5tx\" style=\"padding-left: 12px; padding-right: 12px;\"><div class=\"ant-form-item css-17qu5tx\"><div class=\"ant-row ant-form-item-row css-17qu5tx\"><div class=\"ant-col ant-col-7 ant-form-item-label css-17qu5tx\"><label for=\"form_item_startTime\" class=\"\" title=\"发布时间\">发布时间</label></div><div class=\"ant-col ant-col-17 ant-form-item-control css-17qu5tx\"><div class=\"ant-form-item-control-input\"><div class=\"ant-form-item-control-input-content\"><div class=\"ant-picker css-17qu5tx\" style=\"width: 100%;\"><div class=\"ant-picker-input\"><input id=\"form_item_startTime\" readonly=\"\" placeholder=\"请选择日期\" title=\"2025-08-19\" size=\"12\" autocomplete=\"off\" value=\"2025-08-19\"><span class=\"ant-picker-suffix\"><span role=\"img\" aria-label=\"calendar\" class=\"anticon anticon-calendar\"><svg focusable=\"false\" data-icon=\"calendar\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" viewBox=\"64 64 896 896\"><path d=\"M880 184H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v664c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V216c0-17.7-14.3-32-32-32zm-40 656H184V460h656v380zM184 392V256h128v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h256v48c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8v-48h128v136H184z\"></path></svg><!----></span><!----></span><span class=\"ant-picker-clear\" role=\"button\"><span role=\"img\" aria-label=\"close-circle\" class=\"anticon anticon-close-circle\"><svg focusable=\"false\" data-icon=\"close-circle\" width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" fill-rule=\"evenodd\" viewBox=\"64 64 896 896\"><path d=\"M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm127.98 274.82h-.04l-.08.06L512 466.75 384.14 338.88c-.04-.05-.06-.06-.08-.06a.12.12 0 00-.07 0c-.03 0-.05.01-.09.05l-45.02 45.02a.2.2 0 00-.05.09.12.12 0 000 .07v.02a.27.27 0 00.06.06L466.75 512 338.88 639.86c-.05.04-.06.06-.06.08a.12.12 0 000 .07c0 .03.01.05.05.09l45.02 45.02a.2.2 0 00.09.05.12.12 0 00.07 0c.02 0 .04-.01.08-.05L512 557.25l127.86 127.87c.04.04.06.05.08.05a.12.12 0 00.07 0c.03 0 .05-.01.09-.05l45.02-45.02a.2.2 0 00.05-.09.12.12 0 000-.07v-.02a.27.27 0 "
+}

@@ -1,0 +1,584 @@
+{
+  "zdSearch": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "",
+        "placeholder": "全部",
+        "options": [
+          "全部",
+          "全部",
+          "制度名称",
+          "制度名称",
+          "制度文号",
+          "制度文号",
+          "正文",
+          "正文"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "归口部门/单位",
+        "placeholder": "请选择归口部门/单位",
+        "options": [
+          "全部",
+          "全部",
+          "制度名称",
+          "制度名称",
+          "制度文号",
+          "制度文号",
+          "正文",
+          "正文"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 2,
+        "label": "制度分类",
+        "placeholder": "请选择制度分类",
+        "options": [
+          "行政制度",
+          "党建制度"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 3,
+        "label": "制度性质",
+        "placeholder": "请选择制度性质",
+        "options": [
+          "一般",
+          "重要",
+          "重大"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 4,
+        "label": "制度状态",
+        "placeholder": "有效",
+        "options": [],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "flowSearch": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "归口部门/单位",
+        "placeholder": "请选择归口部门/单位",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "业务板块",
+        "placeholder": "请选择业务模块",
+        "options": [
+          "战略管理",
+          "战略管理",
+          "核心业务",
+          "核心业务",
+          "管理支持",
+          "管理支持"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 2,
+        "label": "流程性质",
+        "placeholder": "请选择流程性质",
+        "options": [
+          "战略管理",
+          "战略管理",
+          "核心业务",
+          "核心业务",
+          "管理支持",
+          "管理支持"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 3,
+        "label": "流程状态",
+        "placeholder": "有效",
+        "options": [],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "feedback": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "归口部门/单位",
+        "placeholder": "请选择归口部门/单位",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "制度分类",
+        "placeholder": "请选择",
+        "options": [
+          "党建制度",
+          "党建制度",
+          "行政制度",
+          "行政制度"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "opinions": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "草案发起部门",
+        "placeholder": "请选择",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "状态",
+        "placeholder": "请选择",
+        "options": [
+          "未开始",
+          "未开始",
+          "进行中",
+          "进行中",
+          "已结束",
+          "已结束"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "declaration": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "计划类型",
+        "placeholder": "请选择",
+        "options": [
+          "新建",
+          "新建",
+          "修订",
+          "修订",
+          "废止",
+          "废止"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "审核状态",
+        "placeholder": "请选择",
+        "options": [
+          "待审核",
+          "已通过",
+          "已驳回"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 2,
+        "label": "申报部门",
+        "placeholder": "请选择",
+        "options": [
+          "新建",
+          "新建",
+          "修订",
+          "修订",
+          "废止",
+          "废止"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "unitDeclaration": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "计划类型",
+        "placeholder": "请选择",
+        "options": [
+          "新建",
+          "新建",
+          "修订",
+          "修订"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "审核状态",
+        "placeholder": "请选择",
+        "options": [
+          "待审核",
+          "已通过",
+          "已驳回"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 2,
+        "label": "申报部门",
+        "placeholder": "请选择",
+        "options": [
+          "新建",
+          "新建",
+          "修订",
+          "修订"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "task": {
+    "pageSelects": [],
+    "modals": {}
+  },
+  "institutional": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "制度分类",
+        "placeholder": "请选择制度分类",
+        "options": [
+          "行政制度",
+          "行政制度",
+          "党建制度",
+          "党建制度"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "业务板块",
+        "placeholder": "请选择业务板块",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 2,
+        "label": "归口部门",
+        "placeholder": "请选择归口部门",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 3,
+        "label": "公开类型",
+        "placeholder": "请选择公开类型",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 4,
+        "label": "状态",
+        "placeholder": "有效",
+        "options": [],
+        "source": "page"
+      }
+    ],
+    "modals": {
+      "详情": [
+        {
+          "idx": 0,
+          "label": "制度分类",
+          "placeholder": "",
+          "options": [
+            "行政制度",
+            "行政制度",
+            "党建制度",
+            "党建制度"
+          ],
+          "source": "modal"
+        },
+        {
+          "idx": 1,
+          "label": "制度性质",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 2,
+          "label": "对应计划",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 3,
+          "label": "业务流程",
+          "placeholder": "请选择",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 4,
+          "label": "归口部门",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 5,
+          "label": "上位制度",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 6,
+          "label": "业务能力类别",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 7,
+          "label": "业务板块",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 8,
+          "label": "创建细则单位",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        },
+        {
+          "idx": 9,
+          "label": "公开类型",
+          "placeholder": "",
+          "options": [],
+          "source": "modal"
+        }
+      ]
+    }
+  },
+  "capability": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "状态",
+        "placeholder": "有效",
+        "options": [
+          "有效",
+          "有效",
+          "无效",
+          "无效"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "greater": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "状态",
+        "placeholder": "有效",
+        "options": [
+          "有效",
+          "有效",
+          "无效",
+          "无效"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "flow": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "业务板块",
+        "placeholder": "请选择业务板块",
+        "options": [
+          "战略管理",
+          "战略管理",
+          "核心业务",
+          "核心业务",
+          "管理支持",
+          "管理支持"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "流程性质",
+        "placeholder": "请选择流程性质",
+        "options": [
+          "战略管理",
+          "战略管理",
+          "核心业务",
+          "核心业务",
+          "管理支持",
+          "管理支持"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 2,
+        "label": "归口部门",
+        "placeholder": "请选择归口部门",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 3,
+        "label": "状态",
+        "placeholder": "有效",
+        "options": [],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "rule": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "归口部门",
+        "placeholder": "请选择归口部门",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "制度分类",
+        "placeholder": "请选择制度分类",
+        "options": [],
+        "source": "page"
+      },
+      {
+        "idx": 2,
+        "label": "状态",
+        "placeholder": "有效",
+        "options": [],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "deptMain": {
+    "pageSelects": [],
+    "modals": {}
+  },
+  "flowAnalysisPublish": {
+    "pageSelects": [],
+    "modals": {}
+  },
+  "flowAnalysisHistory": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "状态",
+        "placeholder": "请选择",
+        "options": [
+          "进行中",
+          "进行中",
+          "已完成",
+          "已完成"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "flowAnalysisSubmission": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "状态",
+        "placeholder": "请选择",
+        "options": [
+          "审查中",
+          "审查中",
+          "已完成",
+          "已完成",
+          "退回",
+          "退回",
+          "待填报",
+          "待填报"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "flowAnalysisSubmissionReview": {
+    "pageSelects": [],
+    "modals": {}
+  },
+  "notice": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "类型",
+        "placeholder": "请选择",
+        "options": [
+          "通知公告",
+          "通知公告",
+          "文件通知",
+          "文件通知",
+          "提示信息",
+          "提示信息"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  },
+  "myNotice": {
+    "pageSelects": [
+      {
+        "idx": 0,
+        "label": "类型",
+        "placeholder": "请选择",
+        "options": [
+          "通知公告",
+          "通知公告",
+          "文件通知",
+          "文件通知",
+          "提示信息",
+          "提示信息"
+        ],
+        "source": "page"
+      },
+      {
+        "idx": 1,
+        "label": "状态",
+        "placeholder": "请选择",
+        "options": [
+          "通知公告",
+          "通知公告",
+          "文件通知",
+          "文件通知",
+          "提示信息",
+          "提示信息"
+        ],
+        "source": "page"
+      }
+    ],
+    "modals": {}
+  }
+}

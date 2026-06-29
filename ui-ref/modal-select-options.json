@@ -1,0 +1,134 @@
+{
+  "declaration-new": {
+    "error": "button not found"
+  },
+  "declaration-revise": [
+    {
+      "label": "制度计划类型",
+      "options": []
+    },
+    {
+      "label": "旧制度名称",
+      "options": [
+        "（一）制度缺失、不配套的",
+        "（二）与其他制度内容冲突、相互抵触，且相关内容明显不合理的",
+        "（三）与其他管理文件要求不一致，需要修订制度的",
+        "（四）依据的法律法规、监管要求、上位制度已经调整变化的",
+        "（五）管理机构、职责、权限、程序或要求已经发生变化的",
+        "（六）落后于业务发展，内容老化的",
+        "（七）操作性不够，难以执行的",
+        "（八）其他需要制修订的"
+      ]
+    },
+    {
+      "label": "拟建制度名称",
+      "options": []
+    },
+    {
+      "label": "申报事由",
+      "options": []
+    }
+  ],
+  "unitDeclaration-new": {
+    "error": "button not found"
+  },
+  "institutional-edit": [
+    {
+      "label": "制度名称",
+      "options": [
+        "行政制度",
+        "党建制度"
+      ]
+    },
+    {
+      "label": "制度文号",
+      "options": []
+    },
+    {
+      "label": "发布时间",
+      "options": []
+    },
+    {
+      "label": "制度分类",
+      "options": []
+    },
+    {
+      "label": "制度性质",
+      "options": []
+    },
+    {
+      "label": "对应计划",
+      "options": []
+    },
+    {
+      "label": "业务流程",
+      "options": []
+    },
+    {
+      "label": "归口部门",
+      "options": []
+    },
+    {
+      "label": "上位制度",
+      "options": []
+    },
+    {
+      "label": "业务能力类别",
+      "options": []
+    }
+  ],
+  "rule-edit": [
+    {
+      "label": "细则名称",
+      "options": []
+    },
+    {
+      "label": "细则文号",
+      "options": []
+    },
+    {
+      "label": "隶属制度",
+      "options": []
+    },
+    {
+      "label": "业务流程",
+      "options": []
+    },
+    {
+      "label": "业务板块",
+      "options": []
+    },
+    {
+      "label": "制度分类",
+      "options": []
+    }
+  ],
+  "flow-add": {
+    "error": "button not found"
+  },
+  "notice-publish": {
+    "error": "modal not found"
+  },
+  "opinions-add": {
+    "error": "modal not found"
+  },
+  "flowAnalysisHistory-detail": [
+    {
+      "label": "单位名称",
+      "options": []
+    },
+    {
+      "label": "状态",
+      "options": [
+        "审查中",
+        "已完成",
+        "退回",
+        "待填报"
+      ]
+    },
+    {
+      "label": "",
+      "options": []
+    }
+  ]
+}

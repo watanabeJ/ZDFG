@@ -1,0 +1,168 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AgentChatBus: HTTP 服务 (39765)",
+      "type": "shell",
+      "command": "agentchatbus --host 127.0.0.1 --port 39765",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "agentchatbus",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "(Uvicorn running|Application startup complete|Started server)"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "agentchatbus",
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "AgentChatBus: 角色心跳",
+      "type": "shell",
+      "command": "python -u scripts/agentchatbus-keepalive.py",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "agentchatbus-keepalive",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "watching 6 agents"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "agentchatbus",
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "AgentChatBus: 会话驻守基础服务",
+      "dependsOn": [
+        "AgentChatBus: HTTP 服务 (39765)",
+        "AgentChatBus: 角色心跳"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "AgentChatBus: 一键启动群聊",
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-group-chat.ps1",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "AgentChatBus: 群聊诊断",
+      "type": "shell",
+      "command": "python scripts/diagnose-group-chat.py",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "problemMatcher": []
+    },
+      "type": "shell",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-auto-dispatcher.ps1",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "AgentChatBus: 自动派单(后台)",
+      "type": "shell",
+      "command": "python -u scripts/agentchatbus-dispatcher.py --thread frontend-debate-vs-reference",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "agentchatbus-dispatcher",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "connected thread="
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "agentchatbus",
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "AgentChatBus: 智能分派(PM路由)",
+      "type": "shell",
+      "command": "python -u scripts/agentchatbus-dispatcher.py --thread frontend-debate-vs-reference --pm-only",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "agentchatbus-pm-router",
+        "pattern": {
+          "regexp": "."
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "connected thread="
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "agentchatbus",
+        "showReuseMessage": false
+      }
+    },
+    {
+      "label": "AgentChatBus: 全部启动",
+      "dependsOn": [
+        "AgentChatBus: 停止后台自动派单",
+        "AgentChatBus: 会话驻守基础服务",
+        "AgentChatBus: 智能分派(PM路由)"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}

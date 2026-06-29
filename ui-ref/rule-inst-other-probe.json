@@ -1,0 +1,139 @@
+{
+  "rule": {
+    "page": "rule",
+    "modals": [
+      {
+        "title": "新增细则",
+        "labels": [
+          {
+            "text": "细则名称",
+            "required": true
+          },
+          {
+            "text": "细则文号",
+            "required": true
+          },
+          {
+            "text": "隶属制度",
+            "required": true
+          },
+          {
+            "text": "业务流程",
+            "required": false
+          },
+          {
+            "text": "业务板块",
+            "required": true
+          },
+          {
+            "text": "制度分类",
+            "required": true
+          },
+          {
+            "text": "归口部门",
+            "required": true
+          },
+          {
+            "text": "发布时间",
+            "required": false
+          },
+          {
+            "text": "公开类型",
+            "required": true
+          }
+        ]
+      },
+      {
+        "title": "其它隶属制度",
+        "labels": [
+          {
+            "text": "其他细则来源信息",
+            "required": true
+          },
+          {
+            "text": "通知文件名称",
+            "required": true
+          },
+          {
+            "text": "通知文件号",
+            "required": true
+          },
+          {
+            "text": "业务能力类别",
+            "required": true
+          },
+          {
+            "text": "业务板块",
+            "required": true
+          },
+          {
+            "text": "制度分类",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "institutional": {
+    "page": "institutional",
+    "modals": [
+      {
+        "title": "新增制度",
+        "labels": [
+          {
+            "text": "制度名称",
+            "required": true
+          },
+          {
+            "text": "制度文号",
+            "required": true
+          },
+          {
+            "text": "发布时间",
+            "required": false
+          },
+          {
+            "text": "制度分类",
+            "required": true
+          },
+          {
+            "text": "制度性质",
+            "required": true
+          },
+          {
+            "text": "对应计划",
+            "required": true
+          },
+          {
+            "text": "业务流程",
+            "required": false
+          },
+          {
+            "text": "归口部门",
+            "required": true
+          },
+          {
+            "text": "上位制度",
+            "required": false
+          },
+          {
+            "text": "业务能力类别",
+            "required": true
+          },
+          {
+            "text": "业务板块",
+            "required": false
+          },
+          {
+            "text": "创建细则单位",
+            "required": false
+          },
+          {
+            "text": "公开类型",
+            "required": true
+          }
+        ]
+      }
+    ]
+  }
+}

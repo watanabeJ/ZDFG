@@ -1,0 +1,25 @@
+﻿python : Traceback (most recent call last):
+所在位置 C:\Users\jc\AppData\Local\Temp\ps-script-ec39175f-8237-49ec-b4ca-b467dbbb2ac3.ps1:77 字符: 1
++ python scripts/diagnose-group-chat.py 2>&1 | Out-File -Encoding utf8  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "E:\项目\制度法规系统\scripts\diagnose-group-chat.py", line 183, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "E:\项目\制度法规系统\scripts\diagnose-group-chat.py", line 50, in main
+    code, root = get_json("/")
+                 ^^^^^^^^^^^^^
+  File "E:\项目\制度法规系统\scripts\diagnose-group-chat.py", line 25, in get_json
+    return r.status, json.loads(r.read().decode("utf-8", errors="replace"))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jc\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jc\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jc\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

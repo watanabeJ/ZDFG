@@ -1,0 +1,96 @@
+{
+  "declaration-new": [
+    {
+      "label": "制度计划类型",
+      "controlType": "static",
+      "options": []
+    },
+    {
+      "label": "拟建制度名称",
+      "controlType": "input",
+      "options": []
+    },
+    {
+      "label": "申报事由",
+      "controlType": "ant-select",
+      "options": [
+        "（一）制度缺失、不配套的",
+        "（二）与其他制度内容冲突、相互抵触，且相关内容明显不合理的",
+        "（三）与其他管理文件要求不一致，需要修订制度的",
+        "（四）依据的法律法规、监管要求、上位制度已经调整变化的",
+        "（五）管理机构、职责、权限、程序或要求已经发生变化的",
+        "（六）落后于业务发展，内容老化的",
+        "（七）操作性不够，难以执行的",
+        "（八）其他需要制修订的"
+      ]
+    },
+    {
+      "label": "申报事由",
+      "controlType": "ant-select",
+      "options": []
+    },
+    {
+      "label": "计划完成时间",
+      "controlType": "date-picker",
+      "options": []
+    },
+    {
+      "label": "申报部门",
+      "controlType": "ant-select",
+      "options": []
+    },
+    {
+      "label": "创建细则",
+      "controlType": "ant-select",
+      "options": []
+    }
+  ],
+  "declaration-revise": {
+    "error": "locator.click: Timeout 30000ms exceeded."
+  },
+  "unitDeclaration-new": [
+    {
+      "label": "流程计划类型",
+      "controlType": "static",
+      "options": []
+    },
+    {
+      "label": "拟建流程名称",
+      "controlType": "input",
+      "options": []
+    },
+    {
+      "label": "申报事由",
+      "controlType": "ant-select",
+      "options": [
+        "（一）分公司或本单位战略、生产经营政策、管理制度发生重大调整",
+        "（二）与发生分立、合并等资产、机构重组整合行为",
+        "（三）新业务运行、重要信息系统建设与运行",
+        "（四）国家法律法规、监管要求等发生重大调整",
+        "（五）其他特殊情况"
+      ]
+    },
+    {
+      "label": "计划完成时间",
+      "controlType": "date-picker",
+      "options": []
+    },
+    {
+      "label": "申报部门",
+      "controlType": "ant-select",
+      "options": []
+    }
+  ],
+  "institutional-edit": {
+    "error": "locator.click: Timeout 30000ms exceeded."
+  },
+  "rule-edit": {
+    "error": "locator.click: Timeout 30000ms exceeded."
+  },
+  "flow-add": {
+    "error": "locator.click: Timeout 30000ms exceeded."
+  },
+  "deptMain-merge": {
+    "error": "locator.click: Timeout 30000ms exceeded."
+  }
+}

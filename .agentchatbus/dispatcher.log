@@ -1,0 +1,39 @@
+[dispatch] mode=Cursor SDK 智能体
+[dispatch] starting 6 role listeners on thread 'frontend-debate-vs-reference'
+[dispatch] 产品经理 starting listener (0a831234...)
+[dispatch] UI设计师 starting listener (84e9362b...)
+[dispatch] 前端工程师1 starting listener (510d38b2...)
+[dispatch] 前端工程师2 starting listener (3deb29e4...)
+[dispatch] 测试工程师1 starting listener (0577a483...)
+[dispatch] 测试工程师2 starting listener (74da4e1a...)
+[dispatch:产品经理] connected thread=c8cbb3a4-4a9d-414b-b963-96796c951e1b after_seq=43
+[dispatch:前端工程师2] connected thread=c8cbb3a4-4a9d-414b-b963-96796c951e1b after_seq=43
+[dispatch:测试工程师1] connected thread=c8cbb3a4-4a9d-414b-b963-96796c951e1b after_seq=43
+[dispatch:测试工程师2] connected thread=c8cbb3a4-4a9d-414b-b963-96796c951e1b after_seq=43
+[dispatch:UI设计师] connected thread=c8cbb3a4-4a9d-414b-b963-96796c951e1b after_seq=43
+[dispatch:前端工程师1] connected thread=c8cbb3a4-4a9d-414b-b963-96796c951e1b after_seq=42
+[dispatch:产品经理] catchup 1 missed mention(s)
+[dispatch:前端工程师2] catchup 1 missed mention(s)
+[dispatch:测试工程师1] catchup 1 missed mention(s)
+[dispatch:UI设计师] catchup 1 missed mention(s)
+[dispatch:测试工程师2] catchup 5 missed mention(s)
+[dispatch:前端工程师1] catchup 2 missed mention(s)
+[dispatch:前端工程师1] handling msg seq=26 id=1a05331e
+[cursor-bridge] ready url=http://127.0.0.1:63958 pid=68632
+[cursor:前端工程师1] resumed agent-d7580f...
+[cursor:前端工程师1] sending task (1786 chars)...
+[dispatch:测试工程师1] handling msg seq=29 id=190ab8a9
+[dispatch:前端工程师2] handling msg seq=26 id=1a05331e
+[dispatch:UI设计师] handling msg seq=26 id=1a05331e
+[dispatch:测试工程师2] handling msg seq=25 id=f4bd7a6e
+[dispatch:前端工程师1] replied seq=44
+[cursor:测试工程师1] created agent-238284...
+[cursor:测试工程师1] sending task (588 chars)...
+[cursor:前端工程师2] created agent-a7b581...
+[cursor:前端工程师2] sending task (1744 chars)...
+[dispatch:前端工程师1] handling msg seq=45 id=f63df01a
+[dispatch:产品经理] connection error: unhandled errors in a TaskGroup (1 sub-exception)
+[dispatch:测试工程师1] catchup error: 
+[dispatch:前端工程师2] catchup error: 
+[dispatch:测试工程师1] connection error: unhandled errors in a TaskGroup (1 sub-exception)
+[dispatch:前端工程师2] connection error: unhandled errors in a TaskGroup (1 sub-exception)

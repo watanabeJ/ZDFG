@@ -1,0 +1,52 @@
+{
+  "pageData": {
+    "filters": [
+      {
+        "idx": 0,
+        "label": "",
+        "placeholder": "全部",
+        "options": []
+      },
+      {
+        "idx": 1,
+        "label": "归口部门/单位",
+        "placeholder": "请选择归口部门/单位",
+        "options": []
+      },
+      {
+        "idx": 2,
+        "label": "制度分类",
+        "placeholder": "请选择制度分类",
+        "options": []
+      },
+      {
+        "idx": 3,
+        "label": "制度性质",
+        "placeholder": "请选择制度性质",
+        "options": []
+      },
+      {
+        "idx": 4,
+        "label": "制度状态",
+        "placeholder": "有效",
+        "options": []
+      }
+    ],
+    "breadcrumb": "当前位置： 制度查询",
+    "listItemHtml": "",
+    "listFields": [],
+    "toolbar": "全选 已选 0 制度汇编 批量下载"
+  },
+  "modals": {
+    "文档预览": {
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"文档预览\")').first()\n    - locator resolved to <button type=\"button\" data-v-9692e44b=\"\" class=\"css-17qu5tx ant-btn ant-btn-default\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+    },
+    "关联关系": {
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"关联关系\")').first()\n    - locator resolved to <button type=\"button\" data-v-9692e44b=\"\" class=\"css-17qu5tx ant-btn ant-btn-default\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+    },
+    "评价反馈": {
+      "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"评价反馈\")').first()\n    - locator resolved to <button type=\"button\" data-v-9692e44b=\"\" class=\"css-17qu5tx ant-btn ant-btn-default\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <div tabindex=\"-1\" role=\"dialog\" aria-labelledby=\"vcDialogTitle0\" class=\"ant-modal-wrap ant-modal-centered\">…</div> from <div>…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+    }
+  },
+  "capturedAt": "2026-06-24T02:51:33.982Z"
+}

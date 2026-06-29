@@ -1,0 +1,164 @@
+{
+  "title": "修订细则",
+  "labels": [
+    {
+      "text": "修订细则名称",
+      "required": false,
+      "title": "修订细则名称"
+    },
+    {
+      "text": "细则名称",
+      "required": true,
+      "title": "细则名称"
+    },
+    {
+      "text": "修订前细则文号",
+      "required": false,
+      "title": "修订前细则文号"
+    },
+    {
+      "text": "细则文号",
+      "required": true,
+      "title": "细则文号"
+    },
+    {
+      "text": "隶属制度",
+      "required": true,
+      "title": "隶属制度"
+    },
+    {
+      "text": "业务流程",
+      "required": false,
+      "title": "业务流程"
+    },
+    {
+      "text": "业务板块",
+      "required": true,
+      "title": "业务板块"
+    },
+    {
+      "text": "制度分类",
+      "required": true,
+      "title": "制度分类"
+    },
+    {
+      "text": "归口部门",
+      "required": true,
+      "title": "归口部门"
+    },
+    {
+      "text": "发布时间",
+      "required": false,
+      "title": "发布时间"
+    },
+    {
+      "text": "公开类型",
+      "required": true,
+      "title": "公开类型"
+    }
+  ],
+  "items": [
+    {
+      "label": "修订细则名称",
+      "col": "ant-col ant-col-24 css-17qu5tx",
+      "value": "《xxxxx》11111",
+      "placeholder": "",
+      "disabled": true,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "细则名称",
+      "col": "ant-col ant-col-24 css-17qu5tx",
+      "value": "《》",
+      "placeholder": "请输入细则名称",
+      "disabled": false,
+      "hasCheckbox": false,
+      "checkboxChecked": false,
+      "counter": "2 / 50"
+    },
+    {
+      "label": "修订前细则文号",
+      "col": "ant-col ant-col-24 css-17qu5tx",
+      "value": "〔xxx〕",
+      "placeholder": "",
+      "disabled": true,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "细则文号",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "〔〕",
+      "placeholder": "请输入细则文号",
+      "disabled": false,
+      "hasCheckbox": false,
+      "checkboxChecked": false,
+      "counter": "2 / 30"
+    },
+    {
+      "label": "隶属制度",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "《撒打算》〔223〕",
+      "placeholder": "",
+      "disabled": false,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "业务流程",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "",
+      "placeholder": "",
+      "disabled": false,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "业务板块",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "管理支持",
+      "placeholder": "",
+      "disabled": true,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "制度分类",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "党建制度",
+      "placeholder": "",
+      "disabled": true,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "归口部门",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "四川川港燃气有限责任公司",
+      "placeholder": "",
+      "disabled": false,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "发布时间",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "2026-06-05",
+      "placeholder": "请选择日期",
+      "disabled": false,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    },
+    {
+      "label": "公开类型",
+      "col": "ant-col ant-col-12 css-17qu5tx",
+      "value": "涉密",
+      "placeholder": "",
+      "disabled": false,
+      "hasCheckbox": false,
+      "checkboxChecked": false
+    }
+  ],
+  "bodyText": "修订细则名称\n细则名称\n2 / 50\n修订前细则文号\n细则文号\n2 / 30\n隶属制度\n《撒打算》〔223〕\n其它\n业务流程\n请选择\n业务板块\n管理支持\n制度分类\n党建制度\n归口部门\n四川川港燃气有限责任公司\n发布时间\n公开类型\n涉密"
+}

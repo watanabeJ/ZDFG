@@ -1,0 +1,394 @@
+{
+  "modalMeta": {
+    "width": 520,
+    "height": 460,
+    "treeHeight": "300px"
+  },
+  "nodeCount": 64,
+  "nodes": [
+    {
+      "title": "西南油气田公司",
+      "indent": 0,
+      "hasCheckbox": false,
+      "selectAll": false
+    },
+    {
+      "title": "所属单位",
+      "indent": 1,
+      "hasCheckbox": false,
+      "selectAll": true
+    },
+    {
+      "title": "四川川港燃气有限责任公司",
+      "indent": 2,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "物资采购管理部",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "华欣公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "达州天然气公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "生产管道技术部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "市场营销部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "质量安全环保部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "综合办公室",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "财务资产部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "渝川公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "万盛分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "企管法规部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "生产保障中心",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "梁平分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "管道（项目）管理部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "市场开发部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "綦江分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "办公室",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "营销部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "长寿分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "江津分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "大渡口分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "化二站",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "李渡站",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "重庆营业点",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "渝川合川分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "渝川涪陵分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "重庆中汇公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "客户服务中心",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "生产技术部",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "南川分公司",
+      "indent": 4,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "南充燃气公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "南充嘉能公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "大英燃气公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "盛港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "川港燃气公司机关",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "成都分公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "自贡分公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "重庆川港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "遂宁分公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "四川联发公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "诚实燃气公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "资阳川港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "攀枝花川港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "赤水川港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "南充经开公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "新津川港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "彭州川港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "广安天然气公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "四川空港燃气有限公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "QHSE监督站",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "简州新城公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "自贡市东部燃气公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "四川欧鹭公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "达州国兴燃气公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "计量管理站",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "客户服务中心",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "信息科技部",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "基建工程管理部",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "造价站",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "临空华港公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    },
+    {
+      "title": "巴中欣恒公司",
+      "indent": 3,
+      "hasCheckbox": true,
+      "selectAll": false
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "cockpit": {
+    "route": "#/cockpit",
+    "actions": {},
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": false
+  },
+  "zdSearch": {
+    "route": "#/zdSearch",
+    "actions": {
+      "文档预览": {
+        "found": true,
+        "title": "详情",
+        "width": "900px",
+        "bodySnippet": "制度文件\n暂无文件\n制度附件\n暂无文件\n废止文件\n暂无文件",
+        "footer": null,
+        "hasModal": true
+      },
+      "关联关系": {
+        "found": true,
+        "title": "详情",
+        "width": "auto",
+        "bodySnippet": null,
+        "footer": null,
+        "hasModal": true
+      },
+      "评价反馈": {
+        "found": true,
+        "title": "详情",
+        "width": "auto",
+        "bodySnippet": null,
+        "footer": "取 消确 定",
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "flowSearch": {
+    "route": "#/flowSearch",
+    "actions": {
+      "文档预览": {
+        "found": true,
+        "title": "详情",
+        "width": "900px",
+        "bodySnippet": "流程文件\n暂无文件\n流程附件\n暂无文件",
+        "footer": null,
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "feedback": {
+    "route": "#/feedback",
+    "actions": {
+      "查看评价详情": {
+        "found": true,
+        "title": "详情",
+        "width": "1200px",
+        "bodySnippet": "评价人\n评价时间\n标签筛选\n开公司的房间观看电饭\n送送送哦送送送送送说\n刚下车晓晓晓晓晓晓晓\ngadfg噶树大根深\n公司的粉红色对方公司\n没积极积极积极积极积\n大一中\n法师打发收到过\n法师打发\n查询\n重置\n序号\t评价人\t最近一次评价时间\t标签分类\t操作\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\n\n\n暂无数据",
+        "footer": null,
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "opinions": {
+    "route": "#/opinions",
+    "actions": {
+      "填写意见": {
+        "found": true,
+        "title": "填写意见",
+        "width": "1366px",
+        "bodySnippet": "征求意见标题\t关于《实时搜》的征求意见\n草案发起部门\t四川川港燃气有限责任公司\t草案发起日期\t2026年06月05日\n草案发起人\t唐燕\t发起人电话\t18908013681\n联系人\t唐燕\t联系人电话\t\n征求范围\t万盛分公司、企管法规部、生产保障中心、梁平分公司、管道（项目）管理部、眉山营销部（崇礼配气站）、成都客户服务中心、市场营销部、生产安全运行部、江安营销部、马吃水加气站、锅匡岩加气站、市场营销部、综合办公室、生产安全运行部、质量安全环保部、财务经营管理部、客户服务中心、生产保障中心、嘉陵CNG站、生产安全运行部、物资供应中心、抢巡检中心、管道管理部、生产安全运行部、工程项目管理部、市场营销部、生产保障中心、生产安全运行部、生产安全运行部、生产安全运行部、生产保障中心、生产安全运行部、市场营销部、客户服务中心、物资采购管理部、生产安全运行部、综合办公室、华欣公司、华坪分公司、综合管理部、",
+        "footer": "取 消\n提 交",
+        "hasModal": true
+      },
+      "详情": {
+        "found": true,
+        "title": "详情",
+        "width": "1366px",
+        "bodySnippet": "征求意见标题\t关于《实时搜》的征求意见\n草案发起部门\t四川川港燃气有限责任公司\t草案发起日期\t2026年06月05日\n草案发起人\t唐燕\t发起人电话\t18908013681\n联系人\t唐燕\t联系人电话\t\n征求范围\t万盛分公司、企管法规部、生产保障中心、梁平分公司、管道（项目）管理部、眉山营销部（崇礼配气站）、成都客户服务中心、市场营销部、生产安全运行部、江安营销部、马吃水加气站、锅匡岩加气站、市场营销部、综合办公室、生产安全运行部、质量安全环保部、财务经营管理部、客户服务中心、生产保障中心、嘉陵CNG站、生产安全运行部、物资供应中心、抢巡检中心、管道管理部、生产安全运行部、工程项目管理部、市场营销部、生产保障中心、生产安全运行部、生产安全运行部、生产安全运行部、生产保障中心、生产安全运行部、市场营销部、客户服务中心、物资采购管理部、生产安全运行部、综合办公室、华欣公司、华坪分公司、综合管理部、",
+        "footer": null,
+        "hasModal": true
+      },
+      "下载意见汇总表": {
+        "found": true,
+        "title": "详情",
+        "width": "auto",
+        "bodySnippet": "征求意见标题草案发起部门草案发起日期草案发起人发起人电话联系人联系人电话征求范围开始时间结束时间制度草案正文相关附件意见反馈下载意见汇总表序号制度对应条款修订意见和建议修订原因填报单位（部门）填报人联系电话暂无数据",
+        "footer": null,
+        "hasModal": true
+      },
+      "新增": {
+        "found": false,
+        "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"新增\"), .btn:has-text(\"新增\"), a:has-text(\"新增\")').first()\n    - locator resolved to <button type=\"button\" data-v-a2d507bd=\"\" class=\"css-17qu5tx ant-btn ant-btn-primary ant-btn-background-ghost\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"css-17qu5tx ant-btn ant-btn-primary\">…</button> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"css-17qu5tx ant-btn ant-btn-primary\">…</button> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <button type=\"button\" class=\"css-17qu5tx ant-btn ant-btn-primary\">…</button> from <div>…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "declaration": {
+    "route": "#/declaration",
+    "actions": {
+      "新建": {
+        "found": true,
+        "title": "新建制度计划",
+        "width": "700px",
+        "bodySnippet": "制度计划类型\n新建\n拟建制度名称\n0 / 50\n申报事由\n请选择申报事由\n计划完成时间\n申报部门\n请选择\n创建细则\n请选择\n承办人",
+        "footer": "取 消确 定",
+        "hasModal": true
+      },
+      "详情": {
+        "found": false
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": false
+  },
+  "unitDeclaration": {
+    "route": "#/unitDeclaration",
+    "actions": {
+      "新建": {
+        "found": true,
+        "title": "新增流程计划",
+        "width": "700px",
+        "bodySnippet": "流程计划类型\n新建\n拟建流程名称\n0 / 30\n申报事由\n请选择申报事由\n计划完成时间\n申报部门\n请选择",
+        "footer": "取 消确 定",
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": false
+  },
+  "task": {
+    "route": "#/task",
+    "actions": {
+      "详情": {
+        "found": false
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": false
+  },
+  "institutional": {
+    "route": "#/institutional",
+    "actions": {
+      "详情": {
+        "found": true,
+        "title": "详情",
+        "width": "900px",
+        "bodySnippet": "制度文件\n暂无文件\n制度附件\n暂无文件\n废止文件\n暂无文件",
+        "footer": null,
+        "hasModal": true
+      },
+      "修改": {
+        "found": true,
+        "title": "详情",
+        "width": "auto",
+        "bodySnippet": null,
+        "footer": "取 消确 定",
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "capability": {
+    "route": "#/capability",
+    "actions": {
+      "修改": {
+        "found": false
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "greater": {
+    "route": "#/greater",
+    "actions": {
+      "详情": {
+        "found": true,
+        "title": "详情",
+        "width": "900px",
+        "bodySnippet": "上位制度文件\n暂无文件\n上位制度附件\n暂无文件",
+        "footer": null,
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "flow": {
+    "route": "#/flow",
+    "actions": {
+      "详情": {
+        "found": false
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": false
+  },
+  "rule": {
+    "route": "#/rule",
+    "actions": {
+      "详情": {
+        "found": true,
+        "title": "详情",
+        "width": "900px",
+        "bodySnippet": "细则正文\n暂无文件\n细则附件\n暂无文件\n废止文件\n暂无文件",
+        "footer": null,
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "deptMain": {
+    "route": "#/deptMain",
+    "actions": {
+      "修改": {
+        "found": false
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "flowAnalysisPublish": {
+    "route": "#/flowAnalysisPublish",
+    "actions": {
+      "提交": {
+        "found": false
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": false
+  },
+  "flowAnalysisHistory": {
+    "route": "#/flowAnalysisHistory",
+    "actions": {
+      "详情": {
+        "found": true,
+        "title": "详情",
+        "width": "1400px",
+        "bodySnippet": "单位名称\n请选择\n状态\n请选择\n查询\n重置\n批量下载\n\t序号\t填报人\t单位名称\t发起时间\t初次填报时间\t退回次数\t修改次数\t状态\t操作\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\t\n \n\n\n\t1\t唐燕\t西南油气田公司/公司机关/企管法规部\t2026-04-23\t-\t0\t0\t待填报\t\n查看审查详情\n下载文件\n共 1 条\n1\n30 条/页",
+        "footer": null,
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "flowAnalysisSubmission": {
+    "route": "#/flowAnalysisSubmission",
+    "actions": {
+      "填报": {
+        "found": true,
+        "title": "填报",
+        "width": "1400px",
+        "bodySnippet": "年度\n填报文件\n1、公司业务流程适用情况表\n下载模版\n上 传\n支持xls、xlsx文件，单个文件不得大于10M；文件名称中必须包含单位名称。\n报送审查\n提 交\n取 消",
+        "footer": null,
+        "hasModal": true
+      },
+      "查看审查详情": {
+        "found": true,
+        "title": "详情",
+        "width": "1400px",
+        "bodySnippet": "年度\n填报文件\n1、公司业务流程适用情况表\n上传成功\n下载已填报文件",
+        "footer": null,
+        "hasModal": true
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "flowAnalysisSubmissionReview": {
+    "route": "#/flowAnalysisSubmissionReview",
+    "actions": {
+      "审查": {
+        "found": false
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": false
+  },
+  "notice": {
+    "route": "#/notice",
+    "actions": {
+      "详情": {
+        "found": true,
+        "title": "通知详情",
+        "width": "720px",
+        "bodySnippet": "类型\t提示信息\n通知标题\t测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试\n通知内容\t\n唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕唐燕\n\n收件范围\tsystem、毛云峰（50239169）、刘晓蛟（99063020）、李超（99022787）\n发布人\t唐燕\n发布时间\t2026-06-05 16",
+        "footer": null,
+        "hasModal": true
+      },
+      "发布通知": {
+        "found": false,
+        "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"发布通知\"), .btn:has-text(\"发布通知\"), a:has-text(\"发布通知\")').first()\n    - locator resolved to <button type=\"button\" data-v-27ce67e1=\"\" class=\"css-17qu5tx ant-btn ant-btn-primary ant-btn-background-ghost\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"css-17qu5tx ant-btn ant-btn-primary\">…</button> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <button type=\"button\" class=\"css-17qu5tx ant-btn ant-btn-primary\">…</button> from <div>…</div> subtree intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - <button type=\"button\" class=\"css-17qu5tx ant-btn ant-btn-primary\">…</button> from <div>…</div> subtree intercepts pointer events\n     - retrying click action\n       - waiting 500ms\n"
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  },
+  "myNotice": {
+    "route": "#/myNotice",
+    "actions": {
+      "详情": {
+        "found": true,
+        "title": "通知详情",
+        "width": "720px",
+        "bodySnippet": "通知层级\t分公司\n类型\t通知公告\n通知标题\t测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试\n通知内容\t\ncccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\n\n发布人\t唐燕\n发布时间\t2026-06-05 16:28:33\n截止时间\t-\n状态\t有效",
+        "footer": null,
+        "hasModal": true
+      },
+      "全部已读": {
+        "found": false,
+        "error": "locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('button:has-text(\"全部已读\"), .btn:has-text(\"全部已读\"), a:has-text(\"全部已读\")').first()\n    - locator resolved to <button disabled type=\"button\" data-v-400a0ed9=\"\" class=\"css-17qu5tx ant-btn ant-btn-primary ant-btn-background-ghost\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    15 × waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n"
+      }
+    },
+    "errors": [],
+    "title": "规章制度管理系统",
+    "hasData": true
+  }
+}

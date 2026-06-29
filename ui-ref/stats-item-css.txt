@@ -1,0 +1,11 @@
+.stats-layout .stats-list .stats-item[data-v-0f2bb879] { position: relative; width: 243px; height: 80px; display: flex; flex-direction: column; background-image: var(--bg); background-repeat: no-repeat; background-size: 100% 100%; padding-left: 45px; cursor: pointer; transition: opacity 0.2s; }
+
+.stats-layout .stats-list .stats-item[data-v-0f2bb879]:hover:not(.stats-item--active):not(.stats-item--static) { opacity: 0.85; }
+
+.stats-layout .stats-list .stats-item--static[data-v-0f2bb879] { cursor: default; }
+
+.stats-layout .stats-list .stats-item > .stats-item-icon[data-v-0f2bb879] { position: absolute; left: 0px; top: calc(50% + 11px); width: 41px; height: 37px; transform: translateY(-50%); pointer-events: none; }
+
+.stats-layout .stats-list .stats-item > .stats-item-label[data-v-0f2bb879] { height: 20px; line-height: 20px; font-size: 16px; color: rgb(83, 99, 135); transition: color 0.2s; }
+
+.stats-layout .stats-list .stats-item > .stats-item-value[data-v-0f2bb879] { flex: 1 1 0%; display: flex; align-items: center; font-weight: 500; font-size: 30px; line-height: 28px; color: rgb(83, 99, 135); transition: color 0.2s; }

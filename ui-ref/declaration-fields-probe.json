@@ -1,0 +1,28 @@
+{
+  "new-申报事由": {
+    "label": "申报事由",
+    "tag": "ant-select ant-select-in-form-item css-17qu5tx ant-select-single ant-select-allow-clear ant-select-show-arrow|DIV",
+    "nestedModal": false,
+    "dropdownOptions": [
+      "（一）制度缺失、不配套的",
+      "（二）与其他制度内容冲突、相互抵触，且相关内容明显不合理的",
+      "（三）与其他管理文件要求不一致，需要修订制度的",
+      "（四）依据的法律法规、监管要求、上位制度已经调整变化的",
+      "（五）管理机构、职责、权限、程序或要求已经发生变化的",
+      "（六）落后于业务发展，内容老化的",
+      "（七）操作性不够，难以执行的",
+      "（八）其他需要制修订的"
+    ],
+    "nested": null
+  },
+  "new-申报部门": {
+    "label": "申报部门",
+    "tag": "ant-select ant-select-in-form-item css-17qu5tx ant-select-single ant-select-allow-clear ant-select-show-arrow|DIV",
+    "error": "locator.click: Timeout 5000ms exceeded."
+  },
+  "new-创建细则": {
+    "label": "创建细则",
+    "tag": "ant-select ant-select-in-form-item css-17qu5tx ant-select-single ant-select-allow-clear ant-select-show-arrow|DIV",
+    "error": "locator.click: Timeout 5000ms exceeded."
+  }
+}
