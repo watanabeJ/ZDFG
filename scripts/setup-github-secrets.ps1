@@ -1,64 +1,79 @@
-# 一键配置 GitHub Actions Secrets（腾讯云 COS 自动部署）
-# 用法：在 PowerShell 中执行
+# GitHub Secrets setup for Tencent COS deploy
+# Run:
 #   cd "e:\项目\制度法规系统"
-#   .\scripts\setup-github-secrets.ps1
+#   powershell -ExecutionPolicy Bypass -File .\scripts\setup-github-secrets.ps1
 
 $ErrorActionPreference = "Stop"
 $Repo = "kent12306/ken"
 
-function Ensure-Gh {
-  if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
-    Write-Host "正在安装 GitHub CLI..." -ForegroundColor Yellow
+if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+    Write-Host "Installing GitHub CLI..." -ForegroundColor Yellow
     winget install --id GitHub.cli -e --accept-source-agreements --accept-package-agreements | Out-Null
-    $env:Path = [System.Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path", "User")
-  }
-  $auth = gh auth status 2>&1
-  if ($LASTEXITCODE -ne 0) {
-    Write-Host ""
-    Write-Host "请先登录 GitHub（浏览器会打开，按提示完成授权）" -ForegroundColor Cyan
-    gh auth login -h github.com -p https -w
-  }
+    $machinePath = [System.Environment]::GetEnvironmentVariable("Path", "Machine")
+    $userPath = [System.Environment]::GetEnvironmentVariable("Path", "User")
+    $env:Path = "$machinePath;$userPath"
 }
 
-Write-Host "=== GitHub Secrets 配置向导 ===" -ForegroundColor Green
-Write-Host "仓库: $Repo"
+$needLogin = $true
+try {
+    gh auth status *> $null
+    if ($LASTEXITCODE -eq 0) { $needLogin = $false }
+} catch {
+    $needLogin = $true
+}
+
+if ($needLogin) {
+    Write-Host ""
+    Write-Host "Please login GitHub in browser..." -ForegroundColor Cyan
+    gh auth login -h github.com -p https -w
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+}
+
+Write-Host ""
+Write-Host "=== GitHub Secrets ===" -ForegroundColor Green
+Write-Host "Repo: $Repo"
 Write-Host ""
 
-Ensure-Gh
-
-Write-Host "桶名与地域已根据你的 COS 配置预填，直接回车即可。" -ForegroundColor DarkGray
+Write-Host "COS bucket/region (press Enter for defaults)" -ForegroundColor DarkGray
 $bucket = Read-Host "COS_BUCKET [kent-1426689525]"
-if ([string]::IsNullOrWhiteSpace($bucket)) { $bucket = "kent-1426689525" }
+if ([string]::IsNullOrWhiteSpace($bucket)) {
+    $bucket = "kent-1426689525"
+}
 
 $region = Read-Host "COS_REGION [ap-chongqing]"
-if ([string]::IsNullOrWhiteSpace($region)) { $region = "ap-chongqing" }
-
-Write-Host ""
-Write-Host "请到腾讯云控制台复制 API 密钥：https://console.cloud.tencent.com/cam/capi" -ForegroundColor Cyan
-$secretId = Read-Host "TENCENT_CLOUD_SECRET_ID"
-$secretKey = Read-Host "TENCENT_CLOUD_SECRET_KEY" -AsSecureString
-$secretKeyPlain = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
-  [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secretKey)
-)
-
-if ([string]::IsNullOrWhiteSpace($secretId) -or [string]::IsNullOrWhiteSpace($secretKeyPlain)) {
-  Write-Host "SecretId / SecretKey 不能为空" -ForegroundColor Red
-  exit 1
+if ([string]::IsNullOrWhiteSpace($region)) {
+    $region = "ap-chongqing"
 }
 
 Write-Host ""
-Write-Host "正在写入 GitHub Secrets..." -ForegroundColor Yellow
+Write-Host "Tencent API keys: https://console.cloud.tencent.com/cam/capi" -ForegroundColor Cyan
+$secretId = Read-Host "TENCENT_CLOUD_SECRET_ID"
+$secretKeySecure = Read-Host "TENCENT_CLOUD_SECRET_KEY" -AsSecureString
+$bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secretKeySecure)
+$secretKeyPlain = [Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr)
+[Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+
+if ([string]::IsNullOrWhiteSpace($secretId) -or [string]::IsNullOrWhiteSpace($secretKeyPlain)) {
+    Write-Host "SecretId and SecretKey are required." -ForegroundColor Red
+    exit 1
+}
+
+Write-Host ""
+Write-Host "Writing secrets..." -ForegroundColor Yellow
 
 gh secret set TENCENT_CLOUD_SECRET_ID --repo $Repo --body $secretId
+if ($LASTEXITCODE -ne 0) { exit 1 }
 gh secret set TENCENT_CLOUD_SECRET_KEY --repo $Repo --body $secretKeyPlain
+if ($LASTEXITCODE -ne 0) { exit 1 }
 gh secret set COS_BUCKET --repo $Repo --body $bucket
+if ($LASTEXITCODE -ne 0) { exit 1 }
 gh secret set COS_REGION --repo $Repo --body $region
+if ($LASTEXITCODE -ne 0) { exit 1 }
 
 $secretKeyPlain = $null
 
 Write-Host ""
-Write-Host "Secrets 配置完成！" -ForegroundColor Green
-Write-Host "下一步：打开 https://github.com/$Repo/actions/workflows/deploy-tencent-cos.yml"
-Write-Host "点击 Run workflow 触发首次部署。"
-Write-Host "部署成功后访问："
-Write-Host "https://$bucket.cos-website.$region.myqcloud.com" -ForegroundColor Cyan
+Write-Host "Done." -ForegroundColor Green
+Write-Host "Next: https://github.com/$Repo/actions/workflows/deploy-tencent-cos.yml"
+Write-Host "Click Run workflow."
+Write-Host "Site: https://$bucket.cos-website.$region.myqcloud.com" -ForegroundColor Cyan
