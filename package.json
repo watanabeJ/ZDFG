@@ -1,6 +1,8 @@
 {
   "scripts": {
-    "build:comparison-demo": "node scripts/create-comparison-demo-files.js && node generate-pages.js"
+    "build": "node generate-pages.js && node scripts/prepare-static-deploy.js",
+    "build:comparison-demo": "node scripts/create-comparison-demo-files.js && node generate-pages.js",
+    "build:static": "node scripts/prepare-static-deploy.js"
   },
   "dependencies": {
     "playwright": "^1.60.0"
