@@ -1198,8 +1198,8 @@
       toast('暂无可导出的评分报告');
       return;
     }
-    simulateFileDownload(report.title + '.pdf', feedbackReportExportHtml(report), 'application/pdf');
-    toast('PDF报告导出已开始');
+    simulateFileDownload(report.title + '.doc', feedbackReportExportHtml(report), 'application/msword');
+    toast('DOC报告导出已开始');
   }
 
   function feedbackEvaluationSummary(item) {
